@@ -1,6 +1,6 @@
 # BeaverBuddies
 
-BeaverBuddies is a Timberborn mod that add multiplayer co-op!
+BeaverBuddies is a Timberborn mod that adds multiplayer co-op!
 
 If you're already sold, dive right into our [[installation guide|Installation and Running]].
 
@@ -11,19 +11,23 @@ If you're already sold, dive right into our [[installation guide|Installation an
 * The multiplayer works similar to co-op games like Stardew Valley, Factorio, Dungeons 3, and Parkitect.
 * All resources and abilities are shared among players, but players who want more independence can create their own [Districts](https://timberborn.fandom.com/wiki/Districts) to control separate areas, while still being able to trade resources as needed.
 
-**Note**: BeaverBuddies is still undergoing heavy testing and improvement. You may experience desyncs or game crashes. The mod may not work on the most complex saves yet. You can help improve the mod by playing and [reporting any bugs you find](https://github.com/thomaswp/BeaverBuddies/issues).
+**Note**: BeaverBuddies is still undergoing heavy testing and improvement. You may experience desyncs or game crashes. The mod may not work on the most complex saves yet. It also may not work on all systems equally well. You can help improve the mod by playing and [reporting any bugs you find](https://github.com/thomaswp/BeaverBuddies/issues).
 
 ## FAQ
 
 ### Q: What features of Timberborn work in co-op mode?
 
-All feature should work. If you find one that doesn't, [let us know](https://github.com/thomaswp/BeaverBuddies/issues).
+All feature should work. If you find one that doesn't work as expected, or causes a desync, [let us know](https://github.com/thomaswp/BeaverBuddies/issues).
 
-### Q: Will the break my save file?
+### Q: Will this mod break my save file?
 
 We *strongly* recommend backing up your saves before using *any* mod. However, this mod does not directly change your game's save, so there should not be any problems. You may experience crashes, which could lose some temporary work, but the game should still autosave as normal. You may also experience desyncs, but this will not prevent you from saving.
 
 We recommend starting with a new save when playing multiplayer, to start fresh with your Buddy.
+
+### Q: Does the mod work cross-platform (e.g. Windows and Mac)?
+
+This has not yet been tested. Feel free to test and let us know!
 
 ### Q: How many players does the game support?
 
@@ -31,4 +35,4 @@ Theoretically, any number of players can join. In practice, the mod has only bee
 
 ### Q: Do we both need to own Timberborn to play?
 
-Yes. Both players need their own copy.
+Yes. Both players need their own copy. More copies sold means more improvements to the game, so invite your buddies!
