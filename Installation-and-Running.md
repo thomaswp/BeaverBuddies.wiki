@@ -28,20 +28,24 @@ BepInEx
 For the **Host**: 
 1. Set up port forwarding (see instructions above). By default, you can use the port 25565, or choose another port, but make sure to update the config for both the **Host** and **Client**.
 2. Find your global IP address, e.g. from [this site](https://icanhazip.com/). Share this with the **Client**. 
-3. Make sure the following is set in `ReplayConfig.json` (the other fields will not matter).
+3. Make sure the following fields are set in `ReplayConfig.json` (the other fields will not matter).
 ```
 {
+  ...
   "Mode": "Server",
   "Port": 25565
+  ...
 }
 ```
 
-For the **Client**: Get the Host's IP Address and use it below where it says `host.ip.address`. If the host uses a port other than 25565, update that as well.
+For the **Client**: Make sure the following fields are set in `ReplayConfig.json` (the other fields will not matter). Get the Host's IP Address and use it below where it says `host.ip.address`. If the host uses a port other than 25565, update that as well.
 ```
 {
+  ...
   "Mode": "Client",
   "ClientConnectionAddress": "host.ip.address",
   "Port": 25565
+  ...
 }
 ```
 
