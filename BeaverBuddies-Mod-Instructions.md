@@ -9,7 +9,7 @@ BeaverBuddies is a multiplayer mod, so you will need a friend to play with. You 
 Both the **Host** and the **Client** should follow these steps:
 
 1. If you are not already using modes, install BepInEx and [the TimberAPI mod](https://mod.io/g/timberborn/m/timberapi). See detailed installation instructions for both [here](https://timberapi.com/using_mods/manual_install/).
-  * Make sure you are using a version compatible with BeaverBuddies, as described [here](https://github.com/thomaswp/BeaverBuddies/blob/master/BeaverBuddies/mod.json).
+   * Make sure you are using a version compatible with BeaverBuddies, as described [here](https://github.com/thomaswp/BeaverBuddies/blob/master/BeaverBuddies/mod.json).
 2. Run Timberborn once after BepInEx is installed to generate the needed folders.
 3. Download the latest release of BeaverBuddies. Unzip the folder.
 4. Place the folder into the BepInEx mods folder, e.g. `C:\Program Files (x86)\Steam\steamapps\common\Timberborn\BepInEx\plugins`. Your folder structure should look something like this:
@@ -22,7 +22,7 @@ BepInEx
     - mod.json
 ```
 5. Run Timberborn once. Then open the `...BepInEx/plugins/BeaverBuddies/config/ReplayConfig.json` file.
-  * If this file is not generated, something has gone wrong. Consider checking the `...BepInEx/LogOutput.txt` file, and if you see errors, file a bug report (see below).
+   * If this file is not generated, something has gone wrong. Consider checking the `...BepInEx/LogOutput.txt` file, and if you see errors, file a bug report (see below).
 6. Modify the file as follows:
 
 For the **Host**: 
