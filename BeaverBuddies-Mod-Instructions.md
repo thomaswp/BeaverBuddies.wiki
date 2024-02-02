@@ -1,5 +1,76 @@
 # Downloading and setup
 
-**Note**: If you are looking for documentation on how to *contribute* to the mod, see the [main README](https://github.com/thomaswp/TimberReplay).
+**Note**: If you are looking for documentation on how to *contribute* to the mod, see the [main README](https://github.com/thomaswp/BeaverBuddies).
 
-1. 
+BeaverBuddies is a multiplayer mod, so you will need a friend to play with. You should chose who will be the "**Host**" and who will be the "**Client**". The Host should be able to port forward (there are many tutorials available, e.g. [here](https://www.noip.com/support/knowledgebase/general-port-forwarding-guide)).
+
+**Note**: BeaverBuddies is likely not compatible with other mods. If you have other mods installed, temporarily uninstall them before using BeaverBuddies.
+
+Both the **Host** and the **Client** should follow these steps:
+
+1. If you are not already using modes, install BepInEx and [the TimberAPI mod](https://mod.io/g/timberborn/m/timberapi). See detailed installation instructions for both [here](https://timberapi.com/using_mods/manual_install/).
+  * Make sure you are using a version compatible with BeaverBuddies, as described [here](https://github.com/thomaswp/BeaverBuddies/blob/master/BeaverBuddies/mod.json).
+2. Run Timberborn once after BepInEx is installed to generate the needed folders.
+3. Download the latest release of BeaverBuddies. Unzip the folder.
+4. Place the folder into the BepInEx mods folder, e.g. `C:\Program Files (x86)\Steam\steamapps\common\Timberborn\BepInEx\plugins`. Your folder structure should look something like this:
+```
+BepInEx
+- plugins
+  - BeaverBuddies
+    - BeaverBuddies.dll
+    - TimberNet.dll
+    - mod.json
+```
+5. Run Timberborn once. Then open the `...BepInEx/plugins/BeaverBuddies/config/ReplayConfig.json` file.
+  * If this file is not generated, something has gone wrong. Consider checking the `...BepInEx/LogOutput.txt` file, and if you see errors, file a bug report (see below).
+6. Modify the file as follows:
+
+For the **Host**: 
+1. Set up port forwarding (see instructions above). By default, you can use the port 25565, or choose another port, but make sure to update the config for both the **Host** and **Client**.
+2. Find your global IP address, e.g. from [this site](https://icanhazip.com/). Share this with the **Client**. 
+3. Make sure the following is set in `ReplayConfig.json` (the other fields will not matter).
+```
+{
+  "Mode": "Server",
+  "Port": 25565
+}
+```
+
+For the **Client**: Get the Host's IP Address and use it below where it says `host.ip.address`. If the host uses a port other than 25565, update that as well.
+```
+{
+  "Mode": "Client",
+  "ClientConnectionAddress": "host.ip.address",
+  "Port": 25565
+}
+```
+
+# Running a game
+
+
+# Troubleshooting
+
+## Q: How do I file a bug report, make a feature request, or ask a question?
+
+**Note**: If making a bug report: Don't restart either Host or Client's game, since that will delete the logs that can help us diagnose the bug.
+
+Make a GitHub account and post and issue [here](https://github.com/thomaswp/BeaverBuddies/issues). Follow the instructions in the "Bug Report" template. This may help us fix your issue.
+
+
+## Q: The Client's game never connects to the server. What can I do?
+
+Check to make sure the Host is properly set up and has appropriate port forwarding. You can verify this with [this website](https://www.yougetsignal.com/tools/open-ports/). The Host should go there and type in the port they are using (probably 25565). If the port is not accessible, the host has likely not set up port forwarding properly.
+
+## Q: I'm getting a desync message. What do I do?
+
+If you get a desync, consider posting a bug report. See the Q above.
+
+Here are some tips that may help you stay connected:
+* Make sure you're connecting properly. See the instructions above. 
+* Make sure the host has loaded a fresh save and has not yet unpaused the game when the client connects.
+* If you are loading a game with lots of progress, which you haven't tried with this mod before, try starting a new game instead. If the new game works, it may be something in your prior save that isn't fully supported yet by this mod. If you can identify what causes the desync, we can try to fix the issue.
+* Make sure you aren't running any other mods along with BeaverBuddies. They will likely cause desyncs.
+
+## Q: My game crashed. What do I do?
+* File a bug report. See above.
+
