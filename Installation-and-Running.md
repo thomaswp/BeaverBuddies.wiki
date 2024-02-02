@@ -81,9 +81,11 @@ Make a GitHub account and post and issue [here](https://github.com/thomaswp/Beav
 * Make sure that the client has set up their `ReplayConfig.json` file correctly using the Host's current IP address (this may have changed).
 * Check to make sure the Host has appropriate port forwarding. The Host can verify this by loading a game, and then using [this website](https://www.yougetsignal.com/tools/open-ports/). The Host should type in the port they are using (probably 25565). If the port is not accessible, the Host has likely not set up port forwarding properly.
 
-## Q: I'm getting a desync message. What do I do?
+## Q: I'm getting a message that the Client desynced. What do I do?
 
-If you get a desync, consider posting a bug report. See the Q above.
+First, don't forget to have the Host save the game. You should be able to reload from there.
+
+Then, consider posting a bug report. See above.
 
 Here are some tips that may help you stay connected:
 * Make sure you're connecting properly. See the instructions above. 
