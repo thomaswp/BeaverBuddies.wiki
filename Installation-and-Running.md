@@ -22,7 +22,7 @@ BepInEx
     - mod.json
 ```
 5. Run Timberborn once. Then open the `...BepInEx/plugins/BeaverBuddies/config/ReplayConfig.json` file.
-   * If this file is not generated, something has gone wrong. Consider checking the `...BepInEx/LogOutput.txt` file, and if you see errors, file a bug report (see below).
+   * If this file is not generated, make sure you have correctly followed the above steps and then run Timberborn. If you have, something has gone wrong. Consider checking the `...BepInEx/LogOutput.txt` file, and if you see errors, file a bug report (see below).
 6. Modify the file as follows:
 
 For the **Host**: 
@@ -47,6 +47,20 @@ For the **Client**: Get the Host's IP Address and use it below where it says `ho
 
 # Running a game
 
+Once the set-up steps above have been completed once, connecting should be straightforward. Each party should follow the steps below:
+
+**The Host**:
+1. Launch Timberborn and load the map you want to host, as you normally would.
+2. Wait until the client has connected. **Don't unpause**, and **don't tab out** of the game!
+3. Unpause and play with your buddy!
+
+**The Client**:
+1. Close out of Timberborn completely.
+2. **Wait** until the Host has fully loaded their map.
+3. Launch Timberborn. Your game should almost immediately jump to a loading screen.
+  * If not, see the Troubleshooting guide below.
+4. Once loaded, let the Host know. Unpause and play with your buddy!
+
 
 # Troubleshooting
 
@@ -59,7 +73,9 @@ Make a GitHub account and post and issue [here](https://github.com/thomaswp/Beav
 
 ## Q: The Client's game never connects to the server. What can I do?
 
-Check to make sure the Host is properly set up and has appropriate port forwarding. You can verify this with [this website](https://www.yougetsignal.com/tools/open-ports/). The Host should go there and type in the port they are using (probably 25565). If the port is not accessible, the host has likely not set up port forwarding properly.
+* Make sure that the host has set up their `ReplayConfig.json` correctly (see above).
+* Make sure that the client has set up their `ReplayConfig.json` file correctly using the Host's current IP address (this may have changed).
+* Check to make sure the Host has appropriate port forwarding. The Host can verify this by loading a game, and then using [this website](https://www.yougetsignal.com/tools/open-ports/). The Host should type in the port they are using (probably 25565). If the port is not accessible, the Host has likely not set up port forwarding properly.
 
 ## Q: I'm getting a desync message. What do I do?
 
