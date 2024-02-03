@@ -32,6 +32,10 @@ We recommend starting with a new save when playing multiplayer, to start fresh w
 
 See the [Troubleshooting page](Installation-and-Running#troubleshooting).
 
+### Q: How do I use this mod?
+
+See the [Installation and Setup page](Installation-and-Running).
+
 ### Q: What other mods work with BeaverBuddies?
 
 Currently, it is discouraged to use mods with BeaverBuddies, since they would likely cause desyncs. It is possible some simple mods, which *do not involve any randomness or user interface actions* may work if both Host and Client install them, but this is not currently supported.
