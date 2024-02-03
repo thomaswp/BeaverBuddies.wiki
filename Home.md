@@ -28,6 +28,14 @@ We *strongly* recommend backing up your saves before using *any* mod. However, t
 
 We recommend starting with a new save when playing multiplayer, to start fresh with your Buddy.
 
+### Q: Something isn't working - what do I do?
+
+See the [Troubleshooting page](Installation-and-Running#troubleshooting).
+
+### Q: What other mods work with BeaverBuddies?
+
+Currently, it is discouraged to use mods with BeaverBuddies, since they would likely cause desyncs. It is possible some simple mods, which *do not involve any randomness or user interface actions* may work if both Host and Client install them, but this is not currently supported.
+
 ### Q: Does the mod work cross-platform (e.g. Windows and Mac)?
 
 This has not yet been tested. Feel free to test and let us know!
@@ -39,3 +47,9 @@ Theoretically, any number of players can join. In practice, the mod has only bee
 ### Q: Do we both need to own Timberborn to play?
 
 Yes. Both players need their own copy. More copies sold means more improvements to the game, so invite your buddies!
+
+### Q: Can I suggest a feature?
+
+Yes, though the goal of BeaverBuddies is intentionally limited to supporting the main game in co-op mode. To suggest a feature, create a [new issue](https://github.com/thomaswp/BeaverBuddies/issues) using the "Feature request" template.
+
+If you are a developer and want to create a mod that is compatible with BeaverBuddies, this is certainly possible.
