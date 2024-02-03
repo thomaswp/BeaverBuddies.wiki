@@ -40,6 +40,12 @@ See the [Installation and Setup page](Installation-and-Running).
 
 Currently, it is discouraged to use mods with BeaverBuddies, since they would likely cause desyncs. It is possible some simple mods, which *do not involve any randomness or user interface actions* may work if both Host and Client install them, but this is not currently supported.
 
+### Q: How do I stop using co-op mode?
+
+* If you used the [ModManager](https://mod.io/g/timberborn/m/mod-manager) to install BeaverBuddies, simply disable it.
+* Otherwise, the simplest way is to edit the config file [Installation and Setup page](Installation-and-Running) changing the mode to "None".
+* If you are still having issues, a more thorough way is to remove the BeaverBuddies folder from your plugins folder.
+
 ### Q: Does the mod work cross-platform (e.g. Windows and Mac)?
 
 This has not yet been tested. Feel free to test and let us know!
