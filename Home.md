@@ -4,6 +4,9 @@ BeaverBuddies is a Timberborn mod that adds multiplayer co-op!
 
 If you're already sold, dive right into our [[installation guide|Installation and Running]].
 
+[![BeaverBuddiesDemo](https://github.com/thomaswp/BeaverBuddies/assets/1750176/41bb5d71-ff64-493c-a362-3c2483910b7d)](https://www.youtube.com/watch?v=m56GVA7XbI8)
+
+
 ## Features
 
 * Players work together to build a Beaver civilization.
