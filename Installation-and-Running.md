@@ -8,11 +8,12 @@ BeaverBuddies is a multiplayer mod, so you will need a friend to play with. You 
 
 Both the **Host** and the **Client** should follow these steps:
 
-1. If you are not already using modes, install BepInEx and [the TimberAPI mod](https://mod.io/g/timberborn/m/timberapi). See detailed installation instructions for both [here](https://timberapi.com/using_mods/manual_install/).
+1. If you already have the [Mod Manager](https://mod.io/g/timberborn/m/mod-manager) installed, you can install BeaverBuddies using it. Simply search for BeaverBuddies. If so, skip to step 6.
+2. If you are not already using mods, install BepInEx and [the TimberAPI mod](https://mod.io/g/timberborn/m/timberapi). See detailed installation instructions for both [here](https://timberapi.com/using_mods/manual_install/), or follow this guide to [installing mods](https://mod.io/g/timberborn/r/how-to-install-mods).
    * Make sure you are using a version compatible with BeaverBuddies, as described [here](https://github.com/thomaswp/BeaverBuddies/blob/master/BeaverBuddies/mod.json).
-2. Run Timberborn once after BepInEx is installed to generate the needed folders.
-3. Download the latest release of BeaverBuddies. Unzip the folder.
-4. Place the folder into the BepInEx mods folder, e.g. `C:\Program Files (x86)\Steam\steamapps\common\Timberborn\BepInEx\plugins`. Your folder structure should look something like this:
+3. Run Timberborn once after BepInEx is installed to generate the needed folders.
+4. Download the latest release of BeaverBuddies. Unzip the folder.
+5. Place the folder into the BepInEx mods folder, e.g. `C:\Program Files (x86)\Steam\steamapps\common\Timberborn\BepInEx\plugins`. Your folder structure should look something like this:
 ```
 BepInEx
 - plugins
@@ -21,9 +22,9 @@ BepInEx
     - TimberNet.dll
     - mod.json
 ```
-5. Run Timberborn once. Then open the `...BepInEx/plugins/BeaverBuddies/config/ReplayConfig.json` file.
+6. Run Timberborn once. Then open the `...BepInEx/plugins/BeaverBuddies/config/ReplayConfig.json` file.
    * If this file is not generated, make sure you have correctly followed the above steps and then run Timberborn. If you have, something has gone wrong. Consider checking the `...BepInEx/LogOutput.txt` file, and if you see errors, file a bug report (see below).
-6. Modify the file as follows:
+7. Modify the file as follows:
 
 For the **Host**: 
 1. Set up port forwarding (see instructions above). By default, you can use the port 25565, or choose another port, but make sure to update the config for both the **Host** and **Client**.
