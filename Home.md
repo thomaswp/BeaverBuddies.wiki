@@ -13,6 +13,7 @@ If you're already sold, dive right into our [[installation guide|Installation an
 * Players work on the same map in real-time, but each player has their own camera and user interface.
 * The multiplayer works similar to co-op games like Stardew Valley, Factorio, Dungeons 3, and Parkitect.
 * All resources and abilities are shared among players, but players who want more independence can create their own [Districts](https://timberborn.fandom.com/wiki/Districts) to control separate areas, while still being able to trade resources as needed.
+* **New**: Host and connect from in-game menus.
 
 **Note**: BeaverBuddies is still undergoing heavy testing and improvement. You may experience desyncs or game crashes. The mod may not work on the most complex saves yet. It also may not work on all systems equally well. You can help improve the mod by playing and [reporting any bugs you find](https://github.com/thomaswp/BeaverBuddies/issues).
 
