@@ -17,13 +17,13 @@ If you are not already using Timberborn mods, first install BepInEx. There are a
 ## Installing BeaverBuddies
 
 The recommended method for installing Beaver Buddies is to use the [Mod Manager](https://mod.io/g/timberborn/m/mod-manager). This allows you to easily enable/disable the mod. Follow these steps:
-1. If you have not already installed the Mod Manager, do so (see links above for guides to installing a mod).
+1. If you have not already installed the  [Mod Manager](https://mod.io/g/timberborn/m/mod-manager) mod, do so (see links above for guides to installing a mod).
 2. Open Timberborn and click the "Mod manager" button in the main menu (it may just appear as a link).
-3. Search "Beaver Buddies" and click "Download"
+3. Search "Beaver Buddies" and click "Download".
 
 ![image](https://github.com/thomaswp/BeaverBuddies/assets/1750176/9dcfbdb6-7465-43e9-9b54-a31e07db1a15)
 
-4. If you have other mods installed, you should disable using the Mod Manager them before using BeaverBuddies.
+4. If you have other mods installed, you should disable them using the Mod Manager them before using BeaverBuddies.
 5. Click the [X] to exit Timberborn.
 6. Restart. You're done! Beaver Buddies and its dependencies should be installed.
 
@@ -46,7 +46,9 @@ BepInEx
 
 ## Port Forwarding
 
-Make sure that the **Host** has set up port forwarding to port 25565 on their computer. There are many tutorials on the internet for how to set up port forwarding, e.g. [here](https://www.noip.com/support/knowledgebase/general-port-forwarding-guide)).
+Make sure that the **Host** has set up port forwarding to port 25565 on their computer. There are many tutorials on the internet for how to set up port forwarding, e.g. [here](https://www.noip.com/support/knowledgebase/general-port-forwarding-guide).
+
+To test 
 
 If you need to use another port, you can do so, but make sure that both the Host and the Client do the following to update the port Beaver Buddies uses:
 1. Run Timberborn once. Then open the `...BepInEx/plugins/BeaverBuddies/config/ReplayConfig.json` file.
@@ -58,14 +60,22 @@ If you need to use another port, you can do so, but make sure that both the Host
 Once the set-up steps above have been completed once, connecting should be straightforward. Each party should follow the steps below:
 
 **The Host**:
-1. Launch Timberborn and load the map you want to host, as you normally would.
-2. Wait until the client has connected. **Don't unpause**, and **don't tab out** of the game!
-3. Unpause and play with your buddy!
+1. Find your global IP address
+1. If you want to start from a new game, create a new game and save it, then exit to the Main Menu.
+2. From the main menu, select "Load game", and find the save you want to host.
+3. Click the "Host co-op game" button (instead of "Load"):
+
+![image](https://github.com/thomaswp/BeaverBuddies/assets/1750176/f999cf5b-7362-4c2c-b06c-de2efa7e092f)
+
+4. When the game has loaded, let the Client know to connect.
+5. Wait until the client has connected. **Don't unpause**, and **don't tab out** of the game!
+6. Unpause and play with your buddy!
 
 **The Client**:
-1. Close out of Timberborn completely.
-2. **Wait** until the Host has fully loaded their map.
-3. Launch Timberborn. Your game should almost immediately jump to a loading screen.
+1. Launch Timberborn and **wait** for the Host to fully load their saved game.
+2. Click the "Join co-op game" button.
+3. Type in the Host's global IP address
+  * If 
   * If not, see the Troubleshooting guide below.
 4. Once loaded, let the Host know. Unpause and play with your buddy!
 
