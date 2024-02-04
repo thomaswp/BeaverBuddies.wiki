@@ -88,9 +88,9 @@ Make a GitHub account and post and issue [here](https://github.com/thomaswp/Beav
 
 ## Q: The Client's game never connects to the server. What can I do?
 
-* Make sure that the host has set up their `ReplayConfig.json` correctly (see above).
-* Make sure that the client has set up their `ReplayConfig.json` file correctly using the Host's current IP address (this may have changed).
+* Make sure that the client has correctly typed in the Host's **current** IP address (this may have changed).
 * Check to make sure the Host has appropriate port forwarding. The Host can verify this by loading a game, and then using [this website](https://www.yougetsignal.com/tools/open-ports/). The Host should type in the port they are using (probably 25565). If the port is not accessible, the Host has likely not set up port forwarding properly.
+* If using a port other than 25565, make sure that the host has set up their `ReplayConfig.json` correctly (see above).
 
 ## Q: I'm getting a message that the Client desynced. What do I do?
 
