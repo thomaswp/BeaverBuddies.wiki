@@ -73,7 +73,7 @@ Once the set-up steps above have been completed once, connecting should be strai
 1. Launch Timberborn and **wait** for the Host to fully load their saved game.
 2. Click the "Join co-op game" button.
 3. Type in the Host's global IP address (see instructions above for how to get it), and click "Ok".
-  * If you receive a connection error, see the Troubleshooting guide below.
+   * If you receive a connection error, see the Troubleshooting guide below.
 4. Once loaded, let the Host know. Unpause and play with your buddy!
 
 
