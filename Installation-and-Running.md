@@ -4,7 +4,7 @@ BeaverBuddies is a multiplayer mod, so you will need a friend to play with. You 
 
 Unless otherwise indicated, both the **Host** and the **Client** should follow these steps:
 
-**TL;DR**: If you know what you're doing, simply have both Host and Client install the mod, and make sure the Host has port forwarded port 25565. Then skip to [the next section](#Running-a-game).
+**TL;DR**: If you know what you're doing, simply have both Host and Client install the mod, and make sure the Host has forwarded port 25565. Then skip to [the next section](#Running-a-game).
 
 **Note**: BeaverBuddies is likely not compatible with other mods. If you have other mods installed, temporarily uninstall them before using BeaverBuddies.
 
