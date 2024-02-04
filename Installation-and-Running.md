@@ -1,19 +1,37 @@
 # Downloading and setup
 
-**Note**: If you are looking for documentation on how to *contribute* to the mod, see the [main README](https://github.com/thomaswp/BeaverBuddies).
+BeaverBuddies is a multiplayer mod, so you will need a friend to play with. You should chose who will be the "**Host**" and who will be the "**Client**". The Host should be able to port forward (discussed below).
 
-BeaverBuddies is a multiplayer mod, so you will need a friend to play with. You should chose who will be the "**Host**" and who will be the "**Client**". The Host should be able to port forward (there are many tutorials available, e.g. [here](https://www.noip.com/support/knowledgebase/general-port-forwarding-guide)).
+Unless otherwise indicated, both the **Host** and the **Client** should follow these steps:
+
+**TL;DR**: If you know what you're doing, simply have both Host and Client install the mod, and make sure the Host has port forwarded port 25565. Then skip to [the next section](#Running-a-game).
 
 **Note**: BeaverBuddies is likely not compatible with other mods. If you have other mods installed, temporarily uninstall them before using BeaverBuddies.
 
-Both the **Host** and the **Client** should follow these steps:
+## Modding Setup (BepInEx)
 
-1. If you already have the [Mod Manager](https://mod.io/g/timberborn/m/mod-manager) installed, you can install BeaverBuddies using it. Simply search for BeaverBuddies. If so, skip to step 6.
-2. If you are not already using mods, install BepInEx and [the TimberAPI mod](https://mod.io/g/timberborn/m/timberapi). See detailed installation instructions for both [here](https://timberapi.com/using_mods/manual_install/), or follow this guide to [installing mods](https://mod.io/g/timberborn/r/how-to-install-mods).
-   * Make sure you are using a version compatible with BeaverBuddies, as described [here](https://github.com/thomaswp/BeaverBuddies/blob/master/BeaverBuddies/mod.json).
-3. Run Timberborn once after BepInEx is installed to generate the needed folders.
-4. Download the latest release of BeaverBuddies. Unzip the folder.
-5. Place the folder into the BepInEx mods folder, e.g. `C:\Program Files (x86)\Steam\steamapps\common\Timberborn\BepInEx\plugins`. Your folder structure should look something like this:
+If you are not already using Timberborn mods, first install BepInEx. There are a variety of guides available for how to do this, such as:
+* [The TimberAPI guide](https://timberapi.com/using_mods/manual_install/)
+* [The ModIO guide](https://mod.io/g/timberborn/r/how-to-install-mods).
+
+## Installing BeaverBuddies
+
+The recommended method for installing Beaver Buddies is to use the [Mod Manager](https://mod.io/g/timberborn/m/mod-manager). This allows you to easily enable/disable the mod. Follow these steps:
+1. If you have not already installed the Mod Manager, do so (see links above for guides to installing a mod).
+2. Open Timberborn and click the "Mod manager" button in the main menu (it may just appear as a link).
+3. Search "Beaver Buddies" and click "Download"
+
+![image](https://github.com/thomaswp/BeaverBuddies/assets/1750176/9dcfbdb6-7465-43e9-9b54-a31e07db1a15)
+
+4. If you have other mods installed, you should disable using the Mod Manager them before using BeaverBuddies.
+5. Click the [X] to exit Timberborn.
+6. Restart. You're done! Beaver Buddies and its dependencies should be installed.
+
+If you do not want to use the Mod Manager, follow these instructions to install it manually:
+1. Make sure you have followed the instructions above to install BepInEx, and started Timberborn at least once since doing so.
+2. Download the latest release of [BeaverBuddies](https://mod.io/g/timberborn/m/beaverbuddies) and [TimberAPI](https://mod.io/g/timberborn/m/timberapi).
+   * Make sure you are using a version of TimberAPI compatible with BeaverBuddies, as described [here](https://github.com/thomaswp/BeaverBuddies/blob/master/BeaverBuddies/mod.json).
+5. Unzip the contents of both folders and place them into the `BepInEx/plugins` folder, e.g. `C:\Program Files (x86)\Steam\steamapps\common\Timberborn\BepInEx\plugins`. Your folder structure should look something like this:
 ```
 BepInEx
 - plugins
@@ -21,34 +39,19 @@ BepInEx
     - BeaverBuddies.dll
     - TimberNet.dll
     - mod.json
+  - TimberAPI
+    - core
+    - logs
 ```
-6. Run Timberborn once. Then open the `...BepInEx/plugins/BeaverBuddies/config/ReplayConfig.json` file.
+
+## Port Forwarding
+
+Make sure that the **Host** has set up port forwarding to port 25565 on their computer. There are many tutorials on the internet for how to set up port forwarding, e.g. [here](https://www.noip.com/support/knowledgebase/general-port-forwarding-guide)).
+
+If you need to use another port, you can do so, but make sure that both the Host and the Client do the following to update the port Beaver Buddies uses:
+1. Run Timberborn once. Then open the `...BepInEx/plugins/BeaverBuddies/config/ReplayConfig.json` file.
    * If this file is not generated, make sure you have correctly followed the above steps and then run Timberborn. If you have, something has gone wrong. Consider checking the `...BepInEx/LogOutput.txt` file, and if you see errors, file a bug report (see below).
-7. Modify the file as follows:
-
-For the **Host**: 
-1. Set up port forwarding (see instructions above). By default, you can use the port 25565, or choose another port, but make sure to update the config for both the **Host** and **Client**.
-2. Find your global IP address, e.g. from [this site](https://icanhazip.com/). Share this with the **Client**. 
-3. Make sure the following fields are set in `ReplayConfig.json` (the other fields will not matter).
-```
-{
-  ...
-  "Mode": "Server",
-  "Port": 25565
-  ...
-}
-```
-
-For the **Client**: Make sure the following fields are set in `ReplayConfig.json` (the other fields will not matter). Get the Host's IP Address and use it below where it says `host.ip.address`. If the host uses a port other than 25565, update that as well.
-```
-{
-  ...
-  "Mode": "Client",
-  "ClientConnectionAddress": "host.ip.address",
-  "Port": 25565
-  ...
-}
-```
+2. Modify "Port" to match the port your are using.
 
 # Running a game
 
