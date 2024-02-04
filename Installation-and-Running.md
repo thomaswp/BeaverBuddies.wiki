@@ -48,8 +48,6 @@ BepInEx
 
 Make sure that the **Host** has set up port forwarding to port 25565 on their computer. There are many tutorials on the internet for how to set up port forwarding, e.g. [here](https://www.noip.com/support/knowledgebase/general-port-forwarding-guide).
 
-To test 
-
 If you need to use another port, you can do so, but make sure that both the Host and the Client do the following to update the port Beaver Buddies uses:
 1. Run Timberborn once. Then open the `...BepInEx/plugins/BeaverBuddies/config/ReplayConfig.json` file.
    * If this file is not generated, make sure you have correctly followed the above steps and then run Timberborn. If you have, something has gone wrong. Consider checking the `...BepInEx/LogOutput.txt` file, and if you see errors, file a bug report (see below).
@@ -60,23 +58,22 @@ If you need to use another port, you can do so, but make sure that both the Host
 Once the set-up steps above have been completed once, connecting should be straightforward. Each party should follow the steps below:
 
 **The Host**:
-1. Find your global IP address
-1. If you want to start from a new game, create a new game and save it, then exit to the Main Menu.
-2. From the main menu, select "Load game", and find the save you want to host.
-3. Click the "Host co-op game" button (instead of "Load"):
+1. Find your global IP address, e.g. from [this site](https://icanhazip.com/). Share this with the **Client**. 
+2. If you want to start from a new game, create a new game and save it, then exit to the Main Menu.
+3. From the main menu, select "Load game", and find the save you want to host.
+4. Click the "Host co-op game" button (instead of "Load"):
 
 ![image](https://github.com/thomaswp/BeaverBuddies/assets/1750176/f999cf5b-7362-4c2c-b06c-de2efa7e092f)
 
-4. When the game has loaded, let the Client know to connect.
-5. Wait until the client has connected. **Don't unpause**, and **don't tab out** of the game!
-6. Unpause and play with your buddy!
+5. When the game has loaded, let the Client know to connect.
+6. Wait until the client has connected. **Don't unpause**, and **don't tab out** of the game!
+7. Unpause and play with your buddy!
 
 **The Client**:
 1. Launch Timberborn and **wait** for the Host to fully load their saved game.
 2. Click the "Join co-op game" button.
-3. Type in the Host's global IP address
-  * If 
-  * If not, see the Troubleshooting guide below.
+3. Type in the Host's global IP address (see instructions above for how to get it), and click "Ok".
+  * If you receive a connection error, see the Troubleshooting guide below.
 4. Once loaded, let the Host know. Unpause and play with your buddy!
 
 
