@@ -6,7 +6,7 @@ Unless otherwise indicated, both the **Host** and the **Client** should follow t
 
 **TL;DR**: If you know what you're doing, simply have both Host and Client install the mod, and make sure the Host has forwarded port 25565. Then skip to [the next section](#Running-a-game).
 
-**Note**: BeaverBuddies is likely not compatible with other mods. If you have other mods installed, temporarily uninstall them before using BeaverBuddies.
+**Note**: BeaverBuddies is likely not compatible with other mods. If you have other mods installed, temporarily uninstall/disable them before using BeaverBuddies (the Mod Manager mod makes this easier - see below).
 
 ## Modding Setup (BepInEx)
 
