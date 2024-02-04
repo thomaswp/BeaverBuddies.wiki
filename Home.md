@@ -63,3 +63,7 @@ Yes. Both players need their own copy. More copies sold means more improvements 
 Yes, though the goal of BeaverBuddies is intentionally limited to supporting the main game in co-op mode. To suggest a feature, create a [new issue](https://github.com/thomaswp/BeaverBuddies/issues) using the "Feature request" template.
 
 If you are a developer and want to create a mod that is compatible with BeaverBuddies, this is certainly possible.
+
+### Q: How can I contribute?
+
+If you are a mod developer and want to contribute, instructions for how to set up BeaverBuddies are on the [main GitHub page](https://github.com/thomaswp/BeaverBuddies). You can make a pull request to fix bugs or create improvements. Consider filing an Issue first to discuss your idea.
