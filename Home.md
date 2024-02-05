@@ -19,6 +19,15 @@ If you're already sold, dive right into our [[installation guide|Installation an
 
 ## FAQ
 
+### Q: How does this mod work and what can I expect?
+
+BeaverBuddies works by making sure that the Host's and Client's game progress in the exact same way. If they diverge even a little, then the game desyncs, and will quickly diverge (like the butterfly effect). The mod uses a combination of strategies to make sure this doesn't happen, though they're not perfect. You can read more about them on the [[How does it work?|How does it work?]] page. 
+
+So you can expect:
+* There will be a tiny amount of lag for the Host (<0.3s)
+* There may be a bit more lag for the Client's actions (<1s on a good network connection).
+* There may sometimes be desyncs, where we're still working to improve the mod. If that happens, see the [Troubleshooting page](Installation-and-Running#troubleshooting).
+
 ### Q: What features of Timberborn work in co-op mode?
 
 All feature should work. If you find one that doesn't work as expected, or causes a desync, [let us know](https://github.com/thomaswp/BeaverBuddies/issues).
