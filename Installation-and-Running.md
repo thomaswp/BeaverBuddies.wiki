@@ -48,6 +48,8 @@ BepInEx
 
 Make sure that the **Host** has set up port forwarding to port 25565 on their computer. There are many tutorials on the internet for how to set up port forwarding, e.g. [here](https://www.noip.com/support/knowledgebase/general-port-forwarding-guide).
 
+If you don't want to port forward, you can check out other options like [Hamachi](https://vpn.net/), which can simulate LAN play for free for small groups of players.
+
 If you need to use another port, you can do so, but make sure that both the Host and the Client do the following to update the port Beaver Buddies uses:
 1. Run Timberborn once. Then open the `...BepInEx/plugins/BeaverBuddies/config/ReplayConfig.json` file.
    * If this file is not generated, make sure you have correctly followed the above steps and then run Timberborn. If you have, something has gone wrong. Consider checking the `...BepInEx/LogOutput.txt` file, and if you see errors, file a bug report (see below).
@@ -66,11 +68,11 @@ Once the set-up steps above have been completed once, connecting should be strai
 ![image](https://github.com/thomaswp/BeaverBuddies/assets/1750176/f999cf5b-7362-4c2c-b06c-de2efa7e092f)
 
 5. When the game has loaded, let the Client know to connect.
-6. Wait until the client has connected. **Don't unpause**, and **don't tab out** of the game!
+6. Wait until the client has connected. It is recommend to wait until the client has connected to unpause.
 7. Unpause and play with your buddy!
 
 **The Client**:
-1. Launch Timberborn and **wait** for the Host to fully load their saved game.
+1. Launch Timberborn and wait for the Host to start loading. They do not have to fully load the game before you join.
 2. Click the "Join co-op game" button.
 3. Type in the Host's global IP address (see instructions above for how to get it), and click "Ok".
    * If you receive a connection error, see the Troubleshooting guide below.
