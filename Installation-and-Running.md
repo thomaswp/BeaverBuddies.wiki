@@ -46,7 +46,7 @@ BepInEx
 
 ## Port Forwarding
 
-Make sure that the **Host** has set up port forwarding to port 25565 on their computer. There are many tutorials on the internet for how to set up port forwarding, e.g. [here](https://www.noip.com/support/knowledgebase/general-port-forwarding-guide).
+Make sure that the **Host** has set up port forwarding to port 25565 on their computer. User @skoapie created [this guide](Port Forwarding) for BeaverBuddies. There are many tutorials on the internet for how to set up port forwarding, e.g. [here](https://www.noip.com/support/knowledgebase/general-port-forwarding-guide).
 
 If you don't want to port forward, you can check out other options like [Hamachi](https://vpn.net/), which can simulate LAN play for free for small groups of players.
 
