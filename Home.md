@@ -58,7 +58,7 @@ Currently, it is discouraged to use mods with BeaverBuddies, since they would li
 
 ### Q: Does the mod work cross-platform (e.g. Windows and Mac)?
 
-This has not yet been tested. Feel free to test and let us know!
+Some users have reported that this does work. If you run into problems, let us know!
 
 ### Q: How many players does the game support?
 
