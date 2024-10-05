@@ -8,13 +8,24 @@ Unless otherwise indicated, both the **Host** and the **Client** should follow t
 
 **Note**: BeaverBuddies is likely not compatible with other mods. If you have other mods installed, temporarily uninstall/disable them before using BeaverBuddies (the Mod Manager mod makes this easier - see below).
 
-## Modding Setup (BepInEx)
+## Installing BeaverBuddies (Steam)
 
-If you are not already using Timberborn mods, first install BepInEx. There are a variety of guides available for how to do this, such as:
-* [The TimberAPI guide](https://timberapi.com/using_mods/manual_install/)
-* [The ModIO guide](https://mod.io/g/timberborn/r/how-to-install-mods).
+*Note*: This method will be officially supported on 10/10/2024, when Timberborn Update 6 goes live. Until then, you can [switch to the experimental branch](https://steamcommunity.com/app/1062090/discussions/4/3195864334794799969/).
 
-## Installing BeaverBuddies
+If you are using Steam, please install BeaverBuddies through the Timberborn Workshop on Steam. *This is the preferred method* as it will ensure the mod is setup properly and updated.
+
+Simply go to the [BeaverBuddies workshop item](https://steamcommunity.com/sharedfiles/filedetails/?id=3293380223) and hit the (+ Subscribe) button. Try launching Timberborn, and the Mod should appear in your Mods list at launch.
+
+![image](https://github.com/user-attachments/assets/82489f01-3624-45ec-923a-cd214d843295)
+
+*Note*: BeaverBuddies is likely not compatible with other Mods at this time (see more [here](https://github.com/thomaswp/BeaverBuddies/wiki#q-what-other-mods-work-with-beaverbuddies)), so make sure they're also unchecked.
+
+
+## Installing BeaverBuddies (non-Steam)
+
+*Note*: This method will be officially supported on 10/10/2024, when Timberborn Update 6 goes live.
+
+[This guide from Mod.io](https://mod.io/g/timberborn/r/how-to-install-mods) explains how to install Mods without Steam, using the Mods folder.
 
 The recommended method for installing Beaver Buddies is to use the [Mod Manager](https://mod.io/g/timberborn/m/mod-manager). This allows you to easily enable/disable the mod. Follow these steps:
 1. If you have not already installed the  [Mod Manager](https://mod.io/g/timberborn/m/mod-manager) mod, do so (see links above for guides to installing a mod).
@@ -27,33 +38,16 @@ The recommended method for installing Beaver Buddies is to use the [Mod Manager]
 5. Click the [X] to exit Timberborn.
 6. Restart. You're done! Beaver Buddies and its dependencies should be installed.
 
-If you do not want to use the Mod Manager, follow these instructions to install it manually:
-1. Make sure you have followed the instructions above to install BepInEx, and started Timberborn at least once since doing so.
-2. Download the latest release of [BeaverBuddies](https://mod.io/g/timberborn/m/beaverbuddies) and [TimberAPI](https://mod.io/g/timberborn/m/timberapi).
+If you do not want to use the Mod Manager:
+1. Download the latest release of [BeaverBuddies](https://mod.io/g/timberborn/m/beaverbuddies) and [TimberAPI](https://mod.io/g/timberborn/m/timberapi).
    * Make sure you are using a version of TimberAPI compatible with BeaverBuddies, as described [here](https://github.com/thomaswp/BeaverBuddies/blob/master/BeaverBuddies/mod.json).
-5. Unzip the contents of both folders and place them into the `BepInEx/plugins` folder, e.g. `C:\Program Files (x86)\Steam\steamapps\common\Timberborn\BepInEx\plugins`. Your folder structure should look something like this:
-```
-BepInEx
-- plugins
-  - BeaverBuddies
-    - BeaverBuddies.dll
-    - TimberNet.dll
-    - mod.json
-  - TimberAPI
-    - core
-    - logs
-```
+2. Install them using [these instructions](https://mod.io/g/timberborn/r/how-to-install-mods)
 
 ## Port Forwarding
 
 Make sure that the **Host** has set up port forwarding to port 25565 on their computer. User @skoapie created [[this guide|Port Forwarding Guide]] for BeaverBuddies. There are many tutorials on the internet for how to set up port forwarding, e.g. [here](https://www.noip.com/support/knowledgebase/general-port-forwarding-guide).
 
 If you don't want to port forward, you can check out other options like [Hamachi](https://vpn.net/), which can simulate LAN play for free for small groups of players.
-
-If you need to use another port, you can do so, but make sure that both the Host and the Client do the following to update the port Beaver Buddies uses:
-1. Run Timberborn once. Then open the `...BepInEx/plugins/BeaverBuddies/config/ReplayConfig.json` file.
-   * If this file is not generated, make sure you have correctly followed the above steps and then run Timberborn. If you have, something has gone wrong. Consider checking the `...BepInEx/LogOutput.txt` file, and if you see errors, file a bug report (see below).
-2. Modify "Port" to match the port your are using.
 
 # Running a game
 
