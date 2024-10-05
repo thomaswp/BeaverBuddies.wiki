@@ -10,7 +10,7 @@ Unless otherwise indicated, both the **Host** and the **Client** should follow t
 
 ## Installing BeaverBuddies (Steam)
 
-*Note*: This method will be officially supported on 10/10/2024, when Timberborn Update 6 goes live. Until then, you can [switch to the experimental branch](https://steamcommunity.com/app/1062090/discussions/4/3195864334794799969/) and (join the private workshop group)[https://steamcommunity.com/sharedfiles/filedetails/?id=3262168856].
+*Note*: This method will be officially supported on 10/10/2024, when Timberborn Update 6 goes live. Until then, you can [switch to the experimental branch](https://steamcommunity.com/app/1062090/discussions/4/3195864334794799969/) and [join the private workshop group](https://steamcommunity.com/sharedfiles/filedetails/?id=3262168856).
 
 If you are using Steam, please install BeaverBuddies through the Timberborn Workshop on Steam. *This is the preferred method* as it will ensure the mod is setup properly and updated.
 
