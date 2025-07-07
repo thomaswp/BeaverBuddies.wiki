@@ -4,13 +4,13 @@ BeaverBuddies is a multiplayer mod, so you will need a friend to play with. You 
 
 Unless otherwise indicated, both the **Host** and the **Client** should follow these steps:
 
-**TL;DR**: If you know what you're doing, simply have both Host and Client install the mod, and make sure the Host has forwarded port 25565. Then skip to [the next section](#Running-a-game).
+**TL;DR**: If you know what you're doing, simply have both Host and Client install the mod, and either:
+1) make sure the Host has forwarded port 25565. Then skip to [the next section](#Running-a-game) or
+2) make sure both players are using Steam.
 
 **Note**: BeaverBuddies is likely not compatible with other mods. If you have other mods installed, temporarily uninstall/disable them before using BeaverBuddies (the Mod Manager mod makes this easier - see below).
 
 ## Installing BeaverBuddies (Steam)
-
-*Note*: This method will be officially supported on 10/10/2024, when Timberborn Update 6 goes live. Until then, you can [switch to the experimental branch](https://steamcommunity.com/app/1062090/discussions/4/3195864334794799969/) and [join the private workshop group](https://steamcommunity.com/sharedfiles/filedetails/?id=3262168856).
 
 If you are using Steam, please install BeaverBuddies through the Timberborn Workshop on Steam. *This is the preferred method* as it will ensure the mod is setup properly and updated.
 
@@ -22,8 +22,6 @@ Simply go to the [BeaverBuddies workshop item](https://steamcommunity.com/shared
 
 
 ## Installing BeaverBuddies (non-Steam)
-
-*Note*: This method will be officially supported on 10/10/2024, when Timberborn Update 6 goes live. Until then, you can use the [old guide](https://github.com/thomaswp/BeaverBuddies/wiki/Installation-and-Running/ec4184b5d31f2e5317861b717507a47c48fcef1e).
 
 [This guide from Mod.io](https://mod.io/g/timberborn/r/how-to-install-mods) explains how to install Mods without Steam, using the Mods folder.
 
@@ -43,11 +41,14 @@ If you do not want to use the Mod Manager:
    * Make sure you are using a version of TimberAPI compatible with BeaverBuddies, as described [here](https://github.com/thomaswp/BeaverBuddies/blob/master/BeaverBuddies/mod.json).
 2. Install them using [these instructions](https://mod.io/g/timberborn/r/how-to-install-mods)
 
-## Port Forwarding
+## Port Forwarding or Steam Networking
 
-Make sure that the **Host** has set up port forwarding to port 25565 on their computer. User @skoapie created [[this guide|Port Forwarding Guide]] for BeaverBuddies. There are many tutorials on the internet for how to set up port forwarding, e.g. [here](https://www.noip.com/support/knowledgebase/general-port-forwarding-guide).
+BeaverBuddies supports two different network modes (with crossplay supported for 3+ player sessions).
 
-If you don't want to port forward, you can check out other options like [Hamachi](https://vpn.net/), which can simulate LAN play for free for small groups of players.
+1. *Steam peer-to-peer connection* (beta): When the host hosts a game, they have the option to invite players to join via steam. This mode uses [Steam's peer-to-peer networking](https://help.steampowered.com/en/faqs/view/1433-AD20-F11D-B71E), which does require your network configuration to support peer-to-peer (this can be a bit tricky to diagnose, so if you're having trouble, try method 2). This is also a bit slower, and is still in beta, so expect some possible issues - and obviously it requires both players to have the Steam version of Timberborn.
+  * Use this approach if you use Steam and are having trouble setting up port forwarding.
+2. Use port forwarding. The **Host** has set up port forwarding to port 25565 on their computer (or configure the port in Settings). User @skoapie created [[this guide|Port Forwarding Guide]] for BeaverBuddies. There are many tutorials on the internet for how to set up port forwarding, e.g. [here](https://www.noip.com/support/knowledgebase/general-port-forwarding-guide). If you don't want to port forward, you can check out other options like [Hamachi](https://vpn.net/), which can simulate LAN play for free for small groups of players.
+  * Use this approach if you are having trouble with Steam P2P, or if you aren't using Steam, since it will be faster and more reliable.
 
 # Running a game
 
@@ -61,14 +62,14 @@ Once the set-up steps above have been completed once, connecting should be strai
 
 ![image](https://github.com/thomaswp/BeaverBuddies/assets/1750176/f999cf5b-7362-4c2c-b06c-de2efa7e092f)
 
-5. When the game has loaded, let the Client know to connect.
-6. Wait until the client has connected. It is recommend to wait until the client has connected to unpause.
+5. Invite the client to connect using the appropriate method: Steam (invite them or they can direct join in the Steam chat menu) or direct connect (via the BeaverBuddies Join Game button in the main menu). Their game will start loading immediately, but they should wait for you before interacting with it.
+6. Wait until the client appears in your list of joined players, then start your game.
 7. Unpause and play with your buddy!
 
 **The Client**:
-1. Launch Timberborn and wait for the Host to start loading. They do not have to fully load the game before you join.
-2. Click the "Join co-op game" button.
-3. Type in the Host's global IP address (see instructions above for how to get it), and click "Ok".
+1. Launch Timberborn and wait for the Host to start hosting.
+2. If using direct connect, click the "Join co-op game" button, then type in the Host's global IP address (see instructions above for how to get it), and click "Ok".
+3. If using steam, accept their invitation or find their name in chat and right-click and join their game.
    * If you receive a connection error, see the Troubleshooting guide below.
 4. Once loaded, let the Host know. Unpause and play with your buddy!
 
