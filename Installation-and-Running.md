@@ -64,6 +64,9 @@ Once the set-up steps above have been completed once, connecting should be strai
 
 5. Invite the client to connect using the appropriate method: Steam (invite them or they can direct join in the Steam chat menu) or direct connect (via the BeaverBuddies Join Game button in the main menu). Their game will start loading immediately, but they should wait for you before interacting with it.
 6. Wait until the client appears in your list of joined players, then start your game.
+
+![image](https://github.com/user-attachments/assets/e12eda1a-091d-484b-b449-25508fdad605)
+
 7. Unpause and play with your buddy!
 
 **The Client**:
@@ -71,6 +74,7 @@ Once the set-up steps above have been completed once, connecting should be strai
 2. If using direct connect, click the "Join co-op game" button, then type in the Host's global IP address (see instructions above for how to get it), and click "Ok".
 3. If using steam, accept their invitation or find their name in chat and right-click and join their game.
    * If you receive a connection error, see the Troubleshooting guide below.
+4. You will start receiving the game save and then automatically start loading.
 4. Once loaded, let the Host know. Unpause and play with your buddy!
 
 
