@@ -146,10 +146,66 @@ Tick RNG; s0 before: B4FB5726; Last entity: BeaverAdult Satizix - 9f67451b-7ebc-
 ```
 </details>
 
-The trace has 3 sections:
+Fortunately, we don't have to read the log directly. We can paste it (or the entire Player.log file) into https://thomaswp.github.io/BBDesyncViewer/ for a nice, readable format (described below).
+
+## Step 3: Interpreting the Trace
+
+A desync trace has 3 sections:
 * The history of traced events from prior ticks (when the game was still synced, as far as we can tell)
 * The shared (identical) history of traced events for this tick
 * The divergent events for this client (where the log was) and the host.
 
-Fortunately, we don't have to read the log directly. We can paste it (or the entire Player.log file) into https://thomaswp.github.io/BBDesyncViewer/ for a nice, readable format:
+If we put the log above into [BBDesyncViewer](https://thomaswp.github.io/BBDesyncViewer/), we get can easily browse those sections:
+
+<img width="915" height="888" alt="image" src="https://github.com/user-attachments/assets/38862319-59d0-4670-a07b-26e88c477eaa" />
+
+We usually care most about the last part, shown here as a diff. Each row of the diff happened either for only one game (green or red), or both both (shown in blue). We can expand any of these rows to see the stack trace. This isn't an error: this is the trace of calls leading up to the event we logged. If something's out of place, that trace can help us understand why.
+
+There are a few scenarios we might look out for:
+
+1. **Extra Event**: This is when an event happens for just 1 machine, so the desync trace starts with one extra event and is otherwise similar (though sometimes it diverges later too, because of ripple effects).
+2. **Desynced RNG**: The first desynced event is "Tick RNG", meaning that the random number generator (RNG) is desynced. 
+3. **Beaver Behavior**: Sometimes the first difference is simply that a beaver makes a different choice on the client vs the server (goes to Building A vs B).
+
+Each of these scenarios requires a different debugging approach, descried below. Importantly, these 3 scenarios are not mutually exclusive. You might start with Desynced RNG, but discover that the cause is actually desynced beaver behavior, where only one game need to use RNG. If your hypothesized desync cause updates as you debug, you can switch to a different strategy.
+
+## Step 4a: When an event happens for just 1 machine
+
+This suggests that something *happened* on one machine but not on the other. These are usually the easiest to fix because we just have to figure out why that happened.
+
+
+## Step 4b: When Tick RNG is is the first desynced event
+
+This usually happens because *something* is using the sycned game-related RNG for a non-game calculation that doesn't need to be sycned. For example, it might 
+
+We can see that in tick 94, first, the client/server are in sync as three Beavers (or bots), who are identified by their `EntityID` (a random GUID) decide where to go to next. Then the desync happens when one 
+
+```
+  at BeaverBuddies.DesyncDetecter.DesyncDetecterService.Trace (System.String message, System.Boolean warnIfNotDebug) [0x00000] in <6ac3db2180a54dadab3e2ddd39b5e46a>:0 
+  at BeaverBuddies.DeterminismService.get_ShouldFreezeSeed () [0x00000] in <6ac3db2180a54dadab3e2ddd39b5e46a>:0 
+  at BeaverBuddies.DeterminismService.ShouldUseNonGameRNG () [0x00000] in <6ac3db2180a54dadab3e2ddd39b5e46a>:0 
+  at BeaverBuddies.RandomRangeIntPatcher.Prefix (System.Int32 inclusiveMin, System.Int32 exclusiveMax, System.Int32& __result) [0x00000] in <6ac3db2180a54dadab3e2ddd39b5e46a>:0 
+  at MonoMod.Utils.DynamicMethodDefinition.Timberborn.Common.RandomNumberGenerator.Range_Patch1 (Timberborn.Common.RandomNumberGenerator , System.Int32 , System.Int32 ) [0x00000] in :0 
+  at Timberborn.Common.RandomNumberGenerator.RandomElement[T] (System.Collections.Generic.IEnumerable`1[T] source) [0x00000] in <88d60edfd568470baf4477abc48c8bd0>:0 
+  at Timberborn.Common.RandomNumberGenerator.TryGetEnumerableElement[T] (System.Collections.Generic.IEnumerable`1[T] source, T& randomElement) [0x00000] in <88d60edfd568470baf4477abc48c8bd0>:0 
+  at Timberborn.SlotSystem.SlotManager.TryGetUnassignedSlot (Timberborn.SlotSystem.ISlot& unassignedSlot) [0x00000] in <01e6920397e44142914ac7597b51cd85>:0 
+  at Timberborn.SlotSystem.SlotManager.AddEnterer (Timberborn.EnterableSystem.Enterer enterer) [0x00000] in <01e6920397e44142914ac7597b51cd85>:0 
+  at Timberborn.SlotSystem.FixedSlotManager.OnEntererAdded (System.Object sender, Timberborn.EnterableSystem.EntererAddedEventArgs e) [0x00000] in <01e6920397e44142914ac7597b51cd85>:0 
+  at Timberborn.EnterableSystem.Enterable.Add (Timberborn.EnterableSystem.Enterer enterer) [0x00000] in <5e5b420eba4344928f55a57f0a21bf1c>:0 
+  at Timberborn.EnterableSystem.Enterer.Enter (Timberborn.EnterableSystem.Enterable enterable) [0x00000] in <5e5b420eba4344928f55a57f0a21bf1c>:0 
+  at Timberborn.WalkingSystem.WalkInsideExecutor.Tick (System.Single deltaTimeInHours) [0x00000] in <3a4beabe2baf40a4a3928a5ea8b0dd8f>:0 
+  at Timberborn.BehaviorSystem.BehaviorManager.TickRunningExecutor () [0x00000] in :0 
+  at Timberborn.BehaviorSystem.BehaviorManager.Tick () [0x00000] in :0 
+  at Timberborn.TickSystem.MeteredTickableComponent.Tick () [0x00000] in <0e65c5645ee94b28acdd04880eeeab99>:0 
+  at Timberborn.TickSystem.TickableEntity.TickTickableComponents () [0x00000] in <0e65c5645ee94b28acdd04880eeeab99>:0 
+  at MonoMod.Utils.DynamicMethodDefinition.Timberborn.TickSystem.TickableEntity.Tick_Patch1 (Timberborn.TickSystem.TickableEntity ) [0x00000] in :0 
+  at MonoMod.Utils.DynamicMethodDefinition.Timberborn.TickSystem.TickableEntityBucket.TickAll_Patch1 (Timberborn.TickSystem.TickableEntityBucket ) [0x00000] in :0 
+  at Timberborn.TickSystem.TickableBucketService.TickNextBucket () [0x00000] in <0e65c5645ee94b28acdd04880eeeab99>:0 
+  at BeaverBuddies.TickingService.TickReplayServiceOrNextBucket (Timberborn.TickSystem.TickableBucketService __instance) [0x00000] in <6ac3db2180a54dadab3e2ddd39b5e46a>:0 
+  at BeaverBuddies.TickingService.TickBuckets (Timberborn.TickSystem.TickableBucketService __instance, System.Int32 numberOfBucketsToTick) [0x00000] in <6ac3db2180a54dadab3e2ddd39b5e46a>:0 
+  at BeaverBuddies.TickableBucketServiceTickUpdatePatcher.Prefix (Timberborn.TickSystem.TickableBucketService __instance, System.Int32 numberOfBucketsToTick) [0x00000] in <6ac3db2180a54dadab3e2ddd39b5e46a>:0 
+  at MonoMod.Utils.DynamicMethodDefinition.Timberborn.TickSystem.TickableBucketService.TickBuckets_Patch1 (Timberborn.TickSystem.TickableBucketService , System.Int32 ) [0x00000] in :0 
+  at MonoMod.Utils.DynamicMethodDefinition.Timberborn.TickSystem.Ticker.Update_Patch1 (Timberborn.TickSystem.Ticker , System.Single ) [0x00000] in :0 
+  at Timberborn.TickSystem.TickerUnityAdapter.Update () [0x00000] in <0e65c5645ee94b28acdd04880eeeab99>:0 
+```
 
