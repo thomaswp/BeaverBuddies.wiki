@@ -202,7 +202,7 @@ The worker entered the building for some reason, and we can speculate, but the o
 
 The existing trace patches are in a monofile (sorry) called DesyncPatches.cs. Let's start with tracing whenever a worker enters a building:
 
-```
+```csharp
     // This adds a prefix patch the Enterer.Enter method.
     [HarmonyPatch(typeof(Enterer), nameof(Enterer.Enter))]
     public class EntererEnterPatcher
@@ -232,7 +232,7 @@ The existing trace patches are in a monofile (sorry) called DesyncPatches.cs. Le
 
 To speed up the process, since it can take a while to recreate the desync, we might want to add a few traced events at a time at different points in the stack trace. As long as they don't require a bunch of computation, it shouldn't hurt performance much, and it may help us catch other desyncs in the future. We'll also trace when the `SlotManager` itself adds an enterer (this probably isn't it, since `Enterer.Enter` almost always call this, but it doesn't hurt) and whenever a behavior ticks (this is more fruitful and could help with other behavior-related desyncs).
 
-```
+```csharp
     [HarmonyPatch(typeof(SlotManager), nameof(SlotManager.AddEnterer))]
     public class SlotManagerAddEntererPatcher
     {
