@@ -259,27 +259,44 @@ To speed up the process, since it can take a while to recreate the desync, we mi
 
 ## Step 5. Iterating Until You Find the Cause
 
+Running Step 2 again, we get a new, but thankfully familiar desync diff:
+
 <img alt="image" src="https://github.com/user-attachments/assets/05bbd276-aaac-482a-b0fb-a05a1179df79" />
 
+We're still seeting the Tick RNG showing up on the server and not the client, and it's preceded by the Slot and Enter events, which also only happen on the server. The stack track looks the same, on these, so it's the same phenomenon. However, the good news is that before that, the WalkInsideExecutor ticked in both games. That means the divergent behavior happened somewhere in the WalkInsideExecutor, entering in one and not in the other. Let's take a look at that method (using something like [ILSpy](https://github.com/icsharpcode/ilspy) or your own decompiled source):
+
+```csharp
+	public ExecutorStatus Tick(float deltaTimeInHours)
+	{
+		if (!_buildingAccessible || !_buildingAccessible.Accessible || (!_ignoreAccessibleValidity && !_buildingAccessible.Accessible.ValidAccessible) || !_walker.CurrentDestinationReachable)
+		{
+			_enterer.UnreserveSlot();
+			return ExecutorStatus.Failure;
+		}
+		if (_limitWalkTime)
+		{
+			_currentWalkTime += deltaTimeInHours;
+			if (_currentWalkTime > MaxWalkTimeInHours)
+			{
+				_walker.StopNextTick();
+				_enterer.UnreserveSlot();
+				return ExecutorStatus.Success;
+			}
+		}
+		if (_walker.Stopped())
+		{
+			_enterer.Enter(_enterable);
+			return ExecutorStatus.Success;
+		}
+		return ExecutorStatus.Running;
+	}
 ```
-  at BeaverBuddies.DesyncDetecter.DesyncDetecterService.Trace (System.String message, System.Boolean warnIfNotDebug) [0x00000] in :0 
-  at BeaverBuddies.DesyncDetecter.EntererEnterPatcher.Prefix (Timberborn.EnterableSystem.Enterer __instance, Timberborn.EnterableSystem.Enterable enterable) [0x00000] in :0 
-  at MonoMod.Utils.DynamicMethodDefinition.Timberborn.EnterableSystem.Enterer.Enter_Patch1 (Timberborn.EnterableSystem.Enterer , Timberborn.EnterableSystem.Enterable ) [0x00000] in :0 
-  at Timberborn.WalkingSystem.WalkInsideExecutor.Tick (System.Single deltaTimeInHours) [0x00000] in <3a4beabe2baf40a4a3928a5ea8b0dd8f>:0 
-  at MonoMod.Utils.DynamicMethodDefinition.Timberborn.BehaviorSystem.BehaviorManager.TickRunningExecutor_Patch1 (Timberborn.BehaviorSystem.BehaviorManager ) [0x00000] in :0 
-  at Timberborn.BehaviorSystem.BehaviorManager.Tick () [0x00000] in :0 
-  at Timberborn.TickSystem.MeteredTickableComponent.Tick () [0x00000] in <0e65c5645ee94b28acdd04880eeeab99>:0 
-  at Timberborn.TickSystem.TickableEntity.TickTickableComponents () [0x00000] in <0e65c5645ee94b28acdd04880eeeab99>:0 
-  at MonoMod.Utils.DynamicMethodDefinition.Timberborn.TickSystem.TickableEntity.Tick_Patch1 (Timberborn.TickSystem.TickableEntity ) [0x00000] in :0 
-  at MonoMod.Utils.DynamicMethodDefinition.Timberborn.TickSystem.TickableEntityBucket.TickAll_Patch1 (Timberborn.TickSystem.TickableEntityBucket ) [0x00000] in :0 
-  at Timberborn.TickSystem.TickableBucketService.TickNextBucket () [0x00000] in <0e65c5645ee94b28acdd04880eeeab99>:0 
-  at BeaverBuddies.TickingService.TickReplayServiceOrNextBucket (Timberborn.TickSystem.TickableBucketService __instance) [0x00000] in :0 
-  at BeaverBuddies.TickingService.TickBuckets (Timberborn.TickSystem.TickableBucketService __instance, System.Int32 numberOfBucketsToTick) [0x00000] in :0 
-  at BeaverBuddies.TickableBucketServiceTickUpdatePatcher.Prefix (Timberborn.TickSystem.TickableBucketService __instance, System.Int32 numberOfBucketsToTick) [0x00000] in :0 
-  at MonoMod.Utils.DynamicMethodDefinition.Timberborn.TickSystem.TickableBucketService.TickBuckets_Patch1 (Timberborn.TickSystem.TickableBucketService , System.Int32 ) [0x00000] in :0 
-  at MonoMod.Utils.DynamicMethodDefinition.Timberborn.TickSystem.Ticker.Update_Patch1 (Timberborn.TickSystem.Ticker , System.Single ) [0x00000] in :0 
-  at Timberborn.TickSystem.TickerUnityAdapter.Update () [0x00000] in <0e65c5645ee94b28acdd04880eeeab99>:0 
-```
+
+It seems like there are two possible culprits for why the `_enterer.Enter(_enterable);` call doesn't happe on the client:
+* The entity gives up because the building isn't accessible/reachable or it runs out of time.
+* The walker hasn't stopped yet
+
+The latter seems more likely, but we can try to track them both.
 
 ## Common Desync Scenarios
 
