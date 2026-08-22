@@ -161,26 +161,9 @@ If we put the log above into [BBDesyncViewer](https://thomaswp.github.io/BBDesyn
 
 <img width="915" height="888" alt="image" src="https://github.com/user-attachments/assets/38862319-59d0-4670-a07b-26e88c477eaa" />
 
-We usually care most about the last part, shown here as a diff. Each row of the diff happened either for only one game (green or red), or both both (shown in blue). We can expand any of these rows to see the stack trace. This isn't an error: this is the trace of calls leading up to the event we logged. If something's out of place, that trace can help us understand why.
+We usually care most about the last part, shown here as a diff. Each row of the diff happened either for only one game (green or red), or both both (shown in blue). For this example, we can see that in tick 94, first, the client/server are in sync as three Beavers (or bots), who are identified by their `EntityID` (a random GUID) decide where to go to next. Then the desync happens. The server has a "Tick RNG" event (red) that the client doesn't. This event happens when the game code uses a random number generator (RNG) during a tick. These should always happen in sync, but not here.
 
-There are a few scenarios we might look out for:
-
-1. **Extra Event**: This is when an event happens for just 1 machine, so the desync trace starts with one extra event and is otherwise similar (though sometimes it diverges later too, because of ripple effects).
-2. **Desynced RNG**: The first desynced event is "Tick RNG", meaning that the random number generator (RNG) is desynced. 
-3. **Beaver Behavior**: Sometimes the first difference is simply that a beaver makes a different choice on the client vs the server (goes to Building A vs B).
-
-Each of these scenarios requires a different debugging approach, descried below. Importantly, these 3 scenarios are not mutually exclusive. You might start with Desynced RNG, but discover that the cause is actually desynced beaver behavior, where only one game need to use RNG. If your hypothesized desync cause updates as you debug, you can switch to a different strategy.
-
-## Step 4a: When an event happens for just 1 machine
-
-This suggests that something *happened* on one machine but not on the other. These are usually the easiest to fix because we just have to figure out why that happened.
-
-
-## Step 4b: When Tick RNG is is the first desynced event
-
-This usually happens because *something* is using the sycned game-related RNG for a non-game calculation that doesn't need to be sycned. For example, it might 
-
-We can see that in tick 94, first, the client/server are in sync as three Beavers (or bots), who are identified by their `EntityID` (a random GUID) decide where to go to next. Then the desync happens when one 
+We can expand this or any row to see the stack trace. The stack trace isn't an error: this is the trace of calls leading up to the RNG event we logged. If something's out of place, that trace can help us understand why.
 
 ```
   at BeaverBuddies.DesyncDetecter.DesyncDetecterService.Trace (System.String message, System.Boolean warnIfNotDebug) [0x00000] in <6ac3db2180a54dadab3e2ddd39b5e46a>:0 
@@ -210,4 +193,82 @@ We can see that in tick 94, first, the client/server are in sync as three Beaver
   at MonoMod.Utils.DynamicMethodDefinition.Timberborn.TickSystem.Ticker.Update_Patch1 (Timberborn.TickSystem.Ticker , System.Single ) [0x00000] in :0 
   at Timberborn.TickSystem.TickerUnityAdapter.Update () [0x00000] in <0e65c5645ee94b28acdd04880eeeab99>:0 
 ```
+
+The stack trace shows that this random happened because a worker (e.g., a beaver) walked into a building and needed to be assigned to a slot (e.g., a work slot), which are assigned randomly. So why did that happen only on the server?
+
+## Step 4: Add More Trace Events
+
+The worker entered the building for some reason, and we can speculate, but the only real way to find out is to add more trace events further up the stack trace. Its a form of binary search: if these new traced events are in sync on the server and client, then we know the desync happened between them and the RNG call. Otherwise, they happened earlier (maybe even in a previous frame). 
+
+The existing trace patches are in a monofile (sorry) called DesyncPatches.cs. Let's start with tracing whenever a worker enters a building:
+
+```
+    // This adds a prefix patch the Enterer.Enter method.
+    [HarmonyPatch(typeof(Enterer), nameof(Enterer.Enter))]
+    public class EntererEnterPatcher
+    {
+        // If we set the type to void, it won't interfere with the original method.
+        // Note that the parameters have to match the original method's parameters exactly,
+        // and we can also add a __instance parameter to get the instance of the class,
+        // since this is a static method.
+        static void Prefix(Enterer __instance, Enterable enterable)
+        {
+            // We always have to add this statement to ensure these don't happen unless detailed
+            // logging is turned on, since they do add a performance cost.
+            if (!Settings.Debug) return;
+
+            // When possible, we want to parameterize the trace message with any details that might
+            // diverge between the two games.
+            // In general, try to write these in as null-safe a way as possible; we wouldn't
+            // want a trace call to crash the game!
+            var entererEntityId = __instance.GetComponent<EntityComponent>()?.EntityId;
+            var enterableEntityId = enterable?.GetComponent<EntityComponent>()?.EntityId;
+            var enterableName = enterable?.GameObject?.name;
+            DesyncDetecterService.Trace($"Entity {entererEntityId} entering {enterableName} ({enterableEntityId})");
+        }
+    }
+```
+
+
+To speed up the process, since it can take a while to recreate the desync, we might want to add a few traced events at a time at different points in the stack trace. As long as they don't require a bunch of computation, it shouldn't hurt performance much, and it may help us catch other desyncs in the future. We'll also trace when the `SlotManager` itself adds an enterer (this probably isn't it, since `Enterer.Enter` almost always call this, but it doesn't hurt) and whenever a behavior ticks (this is more fruitful and could help with other behavior-related desyncs).
+
+```
+    [HarmonyPatch(typeof(SlotManager), nameof(SlotManager.AddEnterer))]
+    public class SlotManagerAddEntererPatcher
+    {
+        static void Prefix(SlotManager __instance, Enterer enterer)
+        {
+            if (!Settings.Debug) return;
+            var entererEntityId = enterer.GetComponent<EntityComponent>()?.EntityId;
+            DesyncDetecterService.Trace($"SlotManager adding enterer {entererEntityId}");
+        }
+    }
+
+    [HarmonyPatch(typeof(BehaviorManager), nameof(BehaviorManager.TickRunningExecutor))]
+    public class BehaviorManagerTickRunningExecutorPatcher
+    {
+        static void Prefix(BehaviorManager __instance)
+        {
+            if (!Settings.Debug) return;
+            var runningExecutorType = __instance._runningExecutor?.GetType().Name;
+            var elapsedTime = __instance._runningExecutorElapsedTime;
+            DesyncDetecterService.Trace($"BehaviorManager ticking executor {runningExecutorType} with last elapsed time {elapsedTime}");
+        }
+    }
+```
+
+## Common Desync Scenarios
+
+There are a few scenarios we might look out for:
+
+1. **Extra Event**: This is when an event happens for just 1 machine, so the desync trace starts with one extra event and is otherwise similar (though sometimes it diverges later too, because of ripple effects). This suggests that something *happened* on one machine but not on the other. These are usually the easiest to fix because we just have to figure out why that happened.
+2. **Desynced RNG**: The first desynced event is "Tick RNG", meaning that the random number generator (RNG) is desynced. This usually happens because *something* is using the sycned game-related RNG for a non-game calculation that doesn't need to be sycned. For example, it might 
+3. **Beaver Behavior**: Sometimes the first difference is simply that a beaver makes a different choice on the client vs the server (goes to Building A vs B).
+
+Each of these scenarios requires a different debugging approach, descried below. Importantly, these 3 scenarios are not mutually exclusive. You might start with Desynced RNG, but discover that the cause is actually desynced beaver behavior, where only one game need to use RNG. If your hypothesized desync cause updates as you debug, you can switch to a different strategy.
+
+### When an event happens for just 1 machine
+
+### When Tick RNG is is the first desynced event
+
 
