@@ -252,10 +252,16 @@ To speed up the process, since it can take a while to recreate the desync, we mi
             if (!Settings.Debug) return;
             var runningExecutorType = __instance._runningExecutor?.GetType().Name;
             var elapsedTime = __instance._runningExecutorElapsedTime;
-            DesyncDetecterService.Trace($"BehaviorManager ticking executor {runningExecutorType} with last elapsed time {elapsedTime}");
+            // Note the last 2 arguments (true, true) to avoid logging stack traces)
+            DesyncDetecterService.Trace($"BehaviorManager ticking executor {runningExecutorType} with last elapsed time {elapsedTime}", true, true);
         }
     }
 ```
+
+
+**Note**: Because each event does generate a stack trace, they can actually cause quite a bit of lag when detailed logging is on. Since we want to keep that setting tolerable for devs and the community, it's important to keep two things in mind:
+* If you're tracing events that are called many times per tick (e.g. 10+), you might want to set the avoid logging the stack trace. You can do so by setting the third `skipStackTrack` parameter to `true.` I've done that in the `BehaviorManager.TickRunningExecutor` trace.
+* Don't trace events that are called too many times per tick (e.g. 50+).
 
 ## Step 5. Iterating Until You Find the Cause
 
@@ -292,18 +298,22 @@ We're still seeting the Tick RNG showing up on the server and not the client, an
 	}
 ```
 
-It seems like there are two possible culprits for why the `_enterer.Enter(_enterable);` call doesn't happe on the client:
-* The entity gives up because the building isn't accessible/reachable or it runs out of time.
-* The walker hasn't stopped yet
+It seems like there are a few possible culprits for why the `_enterer.Enter(_enterable);` call doesn't happe on the client, but the most likely would be that the walker has arrived on the server but not the client, and therefore the client fails to enters the building. A bit more tracing (in this case of `PathFollower.ReachedLastPathCorner`) reveals this is in fact the case. In some (still undefined) scenarios, the position of an entity is different on the server and client.
 
-The latter seems more likely, but we can try to track them both.
+## Step 6: Common Culprits
+
+At this point, it's worth checking some common culprits, and using some tools to identify them:
+1. **Movement/Animation**: In our example above, the culprit appears to be entity movement getting out of sync. Importantly, in BeaverBuddies, we've reworked the way entities animate to be deterministic, but sometimes that fails. One way to test this is to go to `AnimationFixes.cs` and uncomment `# define NO_SMOOTH_ANIMATION`. This will remove the custom (theoretically deterministic) character animator. If you stop desyncing, that's a good indicator that it's to blame.
+2. **Non-game RNG**: In the example above, we saw that many RNG events happen because of desyncs somewhere earlier in the execution trace. However, sometimes this happens because something that isn't supposed to be using the game's RNG uses it (e.g. animations, UI, etc.). This is pretty easy to track down, since the trace will usually show the UI event. However, if you're still having trouble, it might be good to try turning off randomness to see if it fixes the desync. You can do this in `DeterminismService.cs` by uncommenting `#define NO_RANDOM`. If this fixes things, it's a good indicator that the RNG is getting misused.
+3. **Parallel execution**: I've never definitively linked a desync to Timberborn's parallel threads, but I've got my eye on them. So if there's a desync that seems awfully suspicious, sometimes I'll go to `DeterminismService.cs` and uncomment `#define NO_PARALLEL`. This makes the game run single-threaded (at least last time I tested it). If the fixes the desync, it *might* be bad news and related to parallel.
+
+**An important note**: Just because the desync goes away when you turn off animation/random/parallel/etc., this doesn't mean that that was the problem. Timberborn is a strange, chaotic system, and any tiny change change create or remove the conditions that lead to a desync. It might just push it to happen later, so it's worth testing for a while. It also might prevent some code that's actually the problem from running. So these are good things to test but not definitive.
 
 ## Common Desync Scenarios
 
 There are a few scenarios we might look out for:
 
-1. **Extra Event**: This is when an event happens for just 1 machine, so the desync trace starts with one extra event and is otherwise similar (though sometimes it diverges later too, because of ripple effects). This suggests that something *happened* on one machine but not on the other. These are usually the easiest to fix because we just have to figure out why that happened.
-2. **Desynced RNG**: The first desynced event is "Tick RNG", meaning that the random number generator (RNG) is desynced. This usually happens because *something* is using the sycned game-related RNG for a non-game calculation that doesn't need to be sycned. For example, it might 
+
 3. **Beaver Behavior**: Sometimes the first difference is simply that a beaver makes a different choice on the client vs the server (goes to Building A vs B).
 
 Each of these scenarios requires a different debugging approach, descried below. Importantly, these 3 scenarios are not mutually exclusive. You might start with Desynced RNG, but discover that the cause is actually desynced beaver behavior, where only one game need to use RNG. If your hypothesized desync cause updates as you debug, you can switch to a different strategy.
