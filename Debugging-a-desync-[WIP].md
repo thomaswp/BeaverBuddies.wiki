@@ -196,7 +196,19 @@ We can expand this or any row to see the stack trace. The stack trace isn't an e
 
 The stack trace shows that this random happened because a worker (e.g., a beaver) walked into a building and needed to be assigned to a slot (e.g., a work slot), which are assigned randomly. So why did that happen only on the server?
 
-## Step 4: Add More Trace Events
+
+## Step 4: File an Issue
+
+Now that we've gathered enough info to help the developers (or our future selves) narrow down the desync, we should post an issue. Here's (an example for this desync](https://github.com/thomaswp/BeaverBuddies/issues/199). You can also wait a bit to file it after you've done some of the steps below.
+
+The important things to include are:
+* The save that's letting you reproduce the desync
+* Any steps needed to reproduce the desync
+* The Timberborn and BeaverBuddies versions
+* The desync trace
+* A summary of what you've found so far, or any hypotheses
+
+## Step 5: Add More Trace Events
 
 The worker entered the building for some reason, and we can speculate, but the only real way to find out is to add more trace events further up the stack trace. Its a form of binary search: if these new traced events are in sync on the server and client, then we know the desync happened between them and the RNG call. Otherwise, they happened earlier (maybe even in a previous frame). 
 
@@ -263,7 +275,7 @@ To speed up the process, since it can take a while to recreate the desync, we mi
 * If you're tracing events that are called many times per tick (e.g. 10+), you might want to set the avoid logging the stack trace. You can do so by setting the third `skipStackTrack` parameter to `true.` I've done that in the `BehaviorManager.TickRunningExecutor` trace.
 * Don't trace events that are called too many times per tick (e.g. 50+).
 
-## Step 5. Iterating Until You Find the Cause
+## Step 6. Iterating Until You Find the Cause
 
 Running Step 2 again, we get a new, but thankfully familiar desync diff:
 
@@ -300,7 +312,7 @@ We're still seeting the Tick RNG showing up on the server and not the client, an
 
 It seems like there are a few possible culprits for why the `_enterer.Enter(_enterable);` call doesn't happe on the client, but the most likely would be that the walker has arrived on the server but not the client, and therefore the client fails to enters the building. A bit more tracing (in this case of `PathFollower.ReachedLastPathCorner`) reveals this is in fact the case. In some (still undefined) scenarios, the position of an entity is different on the server and client.
 
-## Step 6: Common Culprits
+## Step 7: Common Culprits
 
 At this point, it's worth checking some common culprits, and using some tools to identify them:
 1. **Movement/Animation**: In our example above, the culprit appears to be entity movement getting out of sync. Importantly, in BeaverBuddies, we've reworked the way entities animate to be deterministic, but sometimes that fails. One way to test this is to go to `AnimationFixes.cs` and uncomment `# define NO_SMOOTH_ANIMATION`. This will remove the custom (theoretically deterministic) character animator. If you stop desyncing, that's a good indicator that it's to blame.
@@ -309,17 +321,10 @@ At this point, it's worth checking some common culprits, and using some tools to
 
 **An important note**: Just because the desync goes away when you turn off animation/random/parallel/etc., this doesn't mean that that was the problem. Timberborn is a strange, chaotic system, and any tiny change change create or remove the conditions that lead to a desync. It might just push it to happen later, so it's worth testing for a while. It also might prevent some code that's actually the problem from running. So these are good things to test but not definitive.
 
-## Common Desync Scenarios
+In this case, turning off smooth animation does prevent the desync, so now we have a general direction for our fix
 
-There are a few scenarios we might look out for:
+## Step 8: Fix the Issue
 
-
-3. **Beaver Behavior**: Sometimes the first difference is simply that a beaver makes a different choice on the client vs the server (goes to Building A vs B).
-
-Each of these scenarios requires a different debugging approach, descried below. Importantly, these 3 scenarios are not mutually exclusive. You might start with Desynced RNG, but discover that the cause is actually desynced beaver behavior, where only one game need to use RNG. If your hypothesized desync cause updates as you debug, you can switch to a different strategy.
-
-### When an event happens for just 1 machine
-
-### When Tick RNG is is the first desynced event
+At this point, you may have some idea how to fix the issue. If not, you can just add all of what you know to your issue and that's still very helpful.
 
 
