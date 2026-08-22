@@ -16,5 +16,123 @@ Ideally you want to create a save right *before* the desync happens, where you c
 
 Once you have hit the desync, don't reload the game. Open your player log and scroll to the bottom. You should see something like this:
 
+[Desync v1.1.txt](https://github.com/user-attachments/files/31333386/Desync.v1.1.txt)
+
+Here's a snippet:
+
 ```
+========== Trace history ==========
+(more traces...)
+22c38830-c291-497f-7995-988cbd9619bc going to: SmallTank.Folktails(Clone)
+4ad7c4d1-921b-44d9-816c-b9882e9c1a8c going to: Grill.Folktails(Clone)
+Tick RNG; s0 before: 247FFE2A; Last entity: Bot.Folktails Timberbot 187 - 29724f4b-308a-9bc1-41cf-86a9ec3b6c14
+60dab304-ea3b-4037-96a1-2291d3d9346b going to: Shower.Folktails(Clone)
+18a5ed90-e9a6-4fc5-b910-3388f13dc54c going to: ContemplationSpot.Folktails(Clone)
+----------------------------------
+(more traces...)
+Tick RNG; s0 before: FFD3FE85; Last entity: BeaverAdult Olkath - 7d9560ec-c470-47a6-a3ef-4d49569b1f14
+Tick RNG; s0 before: 98C86776; Last entity: BeaverAdult Olkath - 7d9560ec-c470-47a6-a3ef-4d49569b1f14
+Tick RNG; s0 before: 2ED20F92; Last entity: BeaverAdult Olkath - 7d9560ec-c470-47a6-a3ef-4d49569b1f14
+5c07cca2-352e-46ce-9a9d-04b9e5843601 going to: ContemplationSpot.Folktails(Clone)
+306217fd-eacb-41b4-87bb-a8b5c6e14e1b going to: Bakery.Folktails(Clone)
+[... Omitted ...]
+----------------------------------
+========== Shared History for Desynced Tick 94 ==========
+Tick 94 started
+Updating water map columns with hash C3C5D2E3
+Updating water map column counts with hash BC09FD2F
+Updating moisture levels with hash A76564F0
+Tick RNG; s0 before: 0646C6D4; Last entity:  - 
+Tick RNG; s0 before: 221A3286; Last entity:  - 
+Tick RNG; s0 before: 7D0B0BE9; Last entity:  - 
+Tick RNG; s0 before: 19A9B998; Last entity:  - 
+Tick RNG; s0 before: 29E9AC1F; Last entity:  - 
+Tick RNG; s0 before: DA9425A6; Last entity: Bot.Folktails Timberbot 161 - 2fb9b615-f128-4e80-a3be-d4201750ed8e
+Tick RNG; s0 before: FFE5295E; Last entity: Bot.Folktails Timberbot 161 - 2fb9b615-f128-4e80-a3be-d4201750ed8e
+Tick RNG; s0 before: ABD42A43; Last entity: Bot.Folktails Timberbot 161 - 2fb9b615-f128-4e80-a3be-d4201750ed8e
+2fb9b615-f128-4e80-a3be-d4201750ed8e going to: (103.76, 2.00, 129.28)
+  at BeaverBuddies.DesyncDetecter.DesyncDetecterService.Trace (System.String message, System.Boolean warnIfNotDebug) [0x00000] in <6ac3db2180a54dadab3e2ddd39b5e46a>:0 
+  at BeaverBuddies.DesyncDetecter.WalkerFindPathPatcher.Prefix (Timberborn.WalkingSystem.Walker __instance, Timberborn.WalkingSystem.IDestination destination) [0x00000] in <6ac3db2180a54dadab3e2ddd39b5e46a>:0 
+  at MonoMod.Utils.DynamicMethodDefinition.Timberborn.WalkingSystem.Walker.FindPath_Patch1 (Timberborn.WalkingSystem.Walker , Timberborn.WalkingSystem.IDestination ) [0x00000] in <c885cb095a2f4b47beab934d510aafd0>:0 
+  at Timberborn.WalkingSystem.Walker.GoTo (Timberborn.WalkingSystem.IDestination destination) [0x00000] in <3a4beabe2baf40a4a3928a5ea8b0dd8f>:0 
+  at Timberborn.WalkingSystem.WalkToPositionExecutor.Launch (UnityEngine.Vector3 position) [0x00000] in <3a4beabe2baf40a4a3928a5ea8b0dd8f>:0 
+  at Timberborn.Wandering.WanderRootBehavior.WanderAround () [0x00000] in <8ec5c4a619524fdcbb82e7562b4991a8>:0 
+  at Timberborn.Wandering.WanderRootBehavior.WalkToRandomDestination () [0x00000] in <8ec5c4a619524fdcbb82e7562b4991a8>:0 
+  at Timberborn.Wandering.WanderRootBehavior.Decide (Timberborn.BehaviorSystem.BehaviorAgent agent) [0x00000] in <8ec5c4a619524fdcbb82e7562b4991a8>:0 
+  at Timberborn.BehaviorSystem.BehaviorManager.ProcessBehavior (Timberborn.BehaviorSystem.Behavior behavior) [0x00000] in <e731a7f3d8e44a6d98b598466c91ab72>:0 
+  at Timberborn.BehaviorSystem.BehaviorManager.ProcessBehaviors () [0x00000] in <e731a7f3d8e44a6d98b598466c91ab72>:0 
+  at Timberborn.BehaviorSystem.BehaviorManager.Tick () [0x00000] in <e731a7f3d8e44a6d98b598466c91ab72>:0 
+  at Timberborn.TickSystem.MeteredTickableComponent.Tick () [0x00000] in <0e65c5645ee94b28acdd04880eeeab99>:0 
+  at Timberborn.TickSystem.TickableEntity.TickTickableComponents () [0x00000] in <0e65c5645ee94b28acdd04880eeeab99>:0 
+  at MonoMod.Utils.DynamicMethodDefinition.Timberborn.TickSystem.TickableEntity.Tick_Patch1 (Timberborn.TickSystem.TickableEntity ) [0x00000] in <c885cb095a2f4b47beab934d510aafd0>:0 
+  at MonoMod.Utils.DynamicMethodDefinition.Timberborn.TickSystem.TickableEntityBucket.TickAll_Patch1 (Timberborn.TickSystem.TickableEntityBucket ) [0x00000] in <c885cb095a2f4b47beab934d510aafd0>:0 
+  at Timberborn.TickSystem.TickableBucketService.TickNextBucket () [0x00000] in <0e65c5645ee94b28acdd04880eeeab99>:0 
+  at BeaverBuddies.TickingService.TickReplayServiceOrNextBucket (Timberborn.TickSystem.TickableBucketService __instance) [0x00000] in <6ac3db2180a54dadab3e2ddd39b5e46a>:0 
+  at BeaverBuddies.TickingService.TickBuckets (Timberborn.TickSystem.TickableBucketService __instance, System.Int32 numberOfBucketsToTick) [0x00000] in <6ac3db2180a54dadab3e2ddd39b5e46a>:0 
+  at BeaverBuddies.TickableBucketServiceTickUpdatePatcher.Prefix (Timberborn.TickSystem.TickableBucketService __instance, System.Int32 numberOfBucketsToTick) [0x00000] in <6ac3db2180a54dadab3e2ddd39b5e46a>:0 
+  at MonoMod.Utils.DynamicMethodDefinition.Timberborn.TickSystem.TickableBucketService.TickBuckets_Patch1 (Timberborn.TickSystem.TickableBucketService , System.Int32 ) [0x00000] in <c885cb095a2f4b47beab934d510aafd0>:0 
+  at MonoMod.Utils.DynamicMethodDefinition.Timberborn.TickSystem.Ticker.Update_Patch1 (Timberborn.TickSystem.Ticker , System.Single ) [0x00000] in <c885cb095a2f4b47beab934d510aafd0>:0 
+  at Timberborn.TickSystem.TickerUnityAdapter.Update () [0x00000] in <0e65c5645ee94b28acdd04880eeeab99>:0 
+[... Omitted ...]
+========== Desynced Trace ==========
+---------- My Trace ----------
+Tick RNG; s0 before: B4FB5726; Last entity: BeaverAdult Jijel - 959892c0-a2f2-426d-8c6b-b59fef16b4ad
+  at BeaverBuddies.DesyncDetecter.DesyncDetecterService.Trace (System.String message, System.Boolean warnIfNotDebug) [0x00000] in <6ac3db2180a54dadab3e2ddd39b5e46a>:0 
+  at BeaverBuddies.DeterminismService.get_ShouldFreezeSeed () [0x00000] in <6ac3db2180a54dadab3e2ddd39b5e46a>:0 
+  at BeaverBuddies.DeterminismService.ShouldUseNonGameRNG () [0x00000] in <6ac3db2180a54dadab3e2ddd39b5e46a>:0 
+  at BeaverBuddies.RandomRangeIntPatcher.Prefix (System.Int32 inclusiveMin, System.Int32 exclusiveMax, System.Int32& __result) [0x00000] in <6ac3db2180a54dadab3e2ddd39b5e46a>:0 
+  at MonoMod.Utils.DynamicMethodDefinition.Timberborn.Common.RandomNumberGenerator.Range_Patch1 (Timberborn.Common.RandomNumberGenerator , System.Int32 , System.Int32 ) [0x00000] in <c885cb095a2f4b47beab934d510aafd0>:0 
+  at Timberborn.Common.RandomNumberGenerator.RandomElement[T] (System.Collections.Generic.IEnumerable`1[T] source) [0x00000] in <88d60edfd568470baf4477abc48c8bd0>:0 
+  at Timberborn.Common.RandomNumberGenerator.TryGetEnumerableElement[T] (System.Collections.Generic.IEnumerable`1[T] source, T& randomElement) [0x00000] in <88d60edfd568470baf4477abc48c8bd0>:0 
+  at Timberborn.SlotSystem.SlotManager.TryGetUnassignedSlot (Timberborn.SlotSystem.ISlot& unassignedSlot) [0x00000] in <01e6920397e44142914ac7597b51cd85>:0 
+  at Timberborn.SlotSystem.SlotManager.AddEnterer (Timberborn.EnterableSystem.Enterer enterer) [0x00000] in <01e6920397e44142914ac7597b51cd85>:0 
+  at Timberborn.SlotSystem.FixedSlotManager.OnEntererAdded (System.Object sender, Timberborn.EnterableSystem.EntererAddedEventArgs e) [0x00000] in <01e6920397e44142914ac7597b51cd85>:0 
+  at Timberborn.EnterableSystem.Enterable.Add (Timberborn.EnterableSystem.Enterer enterer) [0x00000] in <5e5b420eba4344928f55a57f0a21bf1c>:0 
+  at Timberborn.EnterableSystem.Enterer.Enter (Timberborn.EnterableSystem.Enterable enterable) [0x00000] in <5e5b420eba4344928f55a57f0a21bf1c>:0 
+  at Timberborn.WalkingSystem.WalkInsideExecutor.Tick (System.Single deltaTimeInHours) [0x00000] in <3a4beabe2baf40a4a3928a5ea8b0dd8f>:0 
+  at Timberborn.BehaviorSystem.BehaviorManager.TickRunningExecutor () [0x00000] in <e731a7f3d8e44a6d98b598466c91ab72>:0 
+  at Timberborn.BehaviorSystem.BehaviorManager.Tick () [0x00000] in <e731a7f3d8e44a6d98b598466c91ab72>:0 
+  at Timberborn.TickSystem.MeteredTickableComponent.Tick () [0x00000] in <0e65c5645ee94b28acdd04880eeeab99>:0 
+  at Timberborn.TickSystem.TickableEntity.TickTickableComponents () [0x00000] in <0e65c5645ee94b28acdd04880eeeab99>:0 
+  at MonoMod.Utils.DynamicMethodDefinition.Timberborn.TickSystem.TickableEntity.Tick_Patch1 (Timberborn.TickSystem.TickableEntity ) [0x00000] in <c885cb095a2f4b47beab934d510aafd0>:0 
+  at MonoMod.Utils.DynamicMethodDefinition.Timberborn.TickSystem.TickableEntityBucket.TickAll_Patch1 (Timberborn.TickSystem.TickableEntityBucket ) [0x00000] in <c885cb095a2f4b47beab934d510aafd0>:0 
+  at Timberborn.TickSystem.TickableBucketService.TickNextBucket () [0x00000] in <0e65c5645ee94b28acdd04880eeeab99>:0 
+  at BeaverBuddies.TickingService.TickReplayServiceOrNextBucket (Timberborn.TickSystem.TickableBucketService __instance) [0x00000] in <6ac3db2180a54dadab3e2ddd39b5e46a>:0 
+  at BeaverBuddies.TickingService.TickBuckets (Timberborn.TickSystem.TickableBucketService __instance, System.Int32 numberOfBucketsToTick) [0x00000] in <6ac3db2180a54dadab3e2ddd39b5e46a>:0 
+  at BeaverBuddies.TickableBucketServiceTickUpdatePatcher.Prefix (Timberborn.TickSystem.TickableBucketService __instance, System.Int32 numberOfBucketsToTick) [0x00000] in <6ac3db2180a54dadab3e2ddd39b5e46a>:0 
+  at MonoMod.Utils.DynamicMethodDefinition.Timberborn.TickSystem.TickableBucketService.TickBuckets_Patch1 (Timberborn.TickSystem.TickableBucketService , System.Int32 ) [0x00000] in <c885cb095a2f4b47beab934d510aafd0>:0 
+  at MonoMod.Utils.DynamicMethodDefinition.Timberborn.TickSystem.Ticker.Update_Patch1 (Timberborn.TickSystem.Ticker , System.Single ) [0x00000] in <c885cb095a2f4b47beab934d510aafd0>:0 
+  at Timberborn.TickSystem.TickerUnityAdapter.Update () [0x00000] in <0e65c5645ee94b28acdd04880eeeab99>:0 
+[... Omitted ...]
+... (more traces)
+---------- Other Trace ----------
+Tick RNG; s0 before: B4FB5726; Last entity: BeaverAdult Satizix - 9f67451b-7ebc-461d-8cdf-de1c12a5e3dd
+  at BeaverBuddies.DesyncDetecter.DesyncDetecterService.Trace (System.String message, System.Boolean warnIfNotDebug) [0x00000] in <11e4f3bf791e41a99caca2ab1db05f51>:0 
+  at BeaverBuddies.DeterminismService.get_ShouldFreezeSeed () [0x00000] in <11e4f3bf791e41a99caca2ab1db05f51>:0 
+  at BeaverBuddies.DeterminismService.ShouldUseNonGameRNG () [0x00000] in <11e4f3bf791e41a99caca2ab1db05f51>:0 
+  at BeaverBuddies.RandomRangeIntPatcher.Prefix (System.Int32 inclusiveMin, System.Int32 exclusiveMax, System.Int32& __result) [0x00000] in <11e4f3bf791e41a99caca2ab1db05f51>:0 
+  at MonoMod.Utils.DynamicMethodDefinition.Timberborn.Common.RandomNumberGenerator.Range_Patch1 (Timberborn.Common.RandomNumberGenerator , System.Int32 , System.Int32 ) [0x00000] in <c885cb095a2f4b47beab934d510aafd0>:0 
+  at Timberborn.Common.RandomNumberGenerator.RandomElement[T] (System.Collections.Generic.IEnumerable`1[T] source) [0x00000] in <88d60edfd568470baf4477abc48c8bd0>:0 
+  at Timberborn.Common.RandomNumberGenerator.TryGetEnumerableElement[T] (System.Collections.Generic.IEnumerable`1[T] source, T& randomElement) [0x00000] in <88d60edfd568470baf4477abc48c8bd0>:0 
+  at Timberborn.SlotSystem.SlotManager.TryGetUnassignedSlot (Timberborn.SlotSystem.ISlot& unassignedSlot) [0x00000] in <01e6920397e44142914ac7597b51cd85>:0 
+  at Timberborn.SlotSystem.SlotManager.AddEnterer (Timberborn.EnterableSystem.Enterer enterer) [0x00000] in <01e6920397e44142914ac7597b51cd85>:0 
+  at Timberborn.SlotSystem.FixedSlotManager.OnEntererAdded (System.Object sender, Timberborn.EnterableSystem.EntererAddedEventArgs e) [0x00000] in <01e6920397e44142914ac7597b51cd85>:0 
+  at Timberborn.EnterableSystem.Enterable.Add (Timberborn.EnterableSystem.Enterer enterer) [0x00000] in <5e5b420eba4344928f55a57f0a21bf1c>:0 
+  at Timberborn.EnterableSystem.Enterer.Enter (Timberborn.EnterableSystem.Enterable enterable) [0x00000] in <5e5b420eba4344928f55a57f0a21bf1c>:0 
+  at Timberborn.WalkingSystem.WalkInsideExecutor.Tick (System.Single deltaTimeInHours) [0x00000] in <3a4beabe2baf40a4a3928a5ea8b0dd8f>:0 
+  at Timberborn.BehaviorSystem.BehaviorManager.TickRunningExecutor () [0x00000] in <e731a7f3d8e44a6d98b598466c91ab72>:0 
+  at Timberborn.BehaviorSystem.BehaviorManager.Tick () [0x00000] in <e731a7f3d8e44a6d98b598466c91ab72>:0 
+  at Timberborn.TickSystem.MeteredTickableComponent.Tick () [0x00000] in <0e65c5645ee94b28acdd04880eeeab99>:0 
+  at Timberborn.TickSystem.TickableEntity.TickTickableComponents () [0x00000] in <0e65c5645ee94b28acdd04880eeeab99>:0 
+  at MonoMod.Utils.DynamicMethodDefinition.Timberborn.TickSystem.TickableEntity.Tick_Patch1 (Timberborn.TickSystem.TickableEntity ) [0x00000] in <c885cb095a2f4b47beab934d510aafd0>:0 
+  at MonoMod.Utils.DynamicMethodDefinition.Timberborn.TickSystem.TickableEntityBucket.TickAll_Patch1 (Timberborn.TickSystem.TickableEntityBucket ) [0x00000] in <c885cb095a2f4b47beab934d510aafd0>:0 
+  at Timberborn.TickSystem.TickableBucketService.TickNextBucket () [0x00000] in <0e65c5645ee94b28acdd04880eeeab99>:0 
+  at BeaverBuddies.TickingService.TickReplayServiceOrNextBucket (Timberborn.TickSystem.TickableBucketService __instance) [0x00000] in <11e4f3bf791e41a99caca2ab1db05f51>:0 
+  at BeaverBuddies.TickingService.TickBuckets (Timberborn.TickSystem.TickableBucketService __instance, System.Int32 numberOfBucketsToTick) [0x00000] in <11e4f3bf791e41a99caca2ab1db05f51>:0 
+  at BeaverBuddies.TickableBucketServiceTickUpdatePatcher.Prefix (Timberborn.TickSystem.TickableBucketService __instance, System.Int32 numberOfBucketsToTick) [0x00000] in <11e4f3bf791e41a99caca2ab1db05f51>:0 
+  at MonoMod.Utils.DynamicMethodDefinition.Timberborn.TickSystem.TickableBucketService.TickBuckets_Patch1 (Timberborn.TickSystem.TickableBucketService , System.Int32 ) [0x00000] in <c885cb095a2f4b47beab934d510aafd0>:0 
+  at MonoMod.Utils.DynamicMethodDefinition.Timberborn.TickSystem.Ticker.Update_Patch1 (Timberborn.TickSystem.Ticker , System.Single ) [0x00000] in <c885cb095a2f4b47beab934d510aafd0>:0 
+  at Timberborn.TickSystem.TickerUnityAdapter.Update () [0x00000] in <0e65c5645ee94b28acdd04880eeeab99>:0 
+--------------
+========== Desynced Log End ==========
 ```
