@@ -161,7 +161,7 @@ If we put the log above into [BBDesyncViewer](https://thomaswp.github.io/BBDesyn
 
 <img width="915" height="888" alt="image" src="https://github.com/user-attachments/assets/38862319-59d0-4670-a07b-26e88c477eaa" />
 
-We usually care most about the last part, shown here as a diff. Each row of the diff happened either for only one game (green or red), or both both (shown in blue). For this example, we can see that in tick 94, first, the client/server are in sync as three Beavers (or bots), who are identified by their `EntityID` (a random GUID) decide where to go to next. Then the desync happens. The server has a "Tick RNG" event (red) that the client doesn't. This event happens when the game code uses a random number generator (RNG) during a tick. These should always happen in sync, but not here.
+We usually care most about the last part, shown here as a diff. Each row of the diff happened either for only one game (blue or red), or both both (shown in green). For this example, we can see that in tick 94, first, the client/server are in sync as three Beavers (or bots), who are identified by their `EntityID` (a random GUID) decide where to go to next. Then the desync happens. The server has a "Tick RNG" event (red) that the client doesn't. This event happens when the game code uses a random number generator (RNG) during a tick. These should always happen in sync, but not here.
 
 We can expand this or any row to see the stack trace. The stack trace isn't an error: this is the trace of calls leading up to the RNG event we logged. If something's out of place, that trace can help us understand why.
 
