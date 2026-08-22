@@ -14,11 +14,19 @@ Ideally you want to create a save right *before* the desync happens, where you c
 
 ## Step 2: Get a Desync Trace
 
-Once you have hit the desync, don't reload the game. Open your player log and scroll to the bottom. You should see something like this:
+Once you have hit the desync, don't reload the game. Open the client's Player.log and scroll to the bottom. You should see something like this:
 
-[Desync v1.1.txt](https://github.com/user-attachments/files/31333386/Desync.v1.1.txt)
+```
+Desync detected for tick 94!
+========== Trace history ==========
+[lots of text]
+========== Desynced Log End ==========
+```
 
-Here's a snippet:
+You can see a full example of the desync we'll be working with here: [Desync v1.1.txt](https://github.com/user-attachments/files/31333386/Desync.v1.1.txt), and a sample of the log below:
+
+<details>
+<summary>Here's a sample of the log</summary>
 
 ```
 ========== Trace history ==========
@@ -136,3 +144,12 @@ Tick RNG; s0 before: B4FB5726; Last entity: BeaverAdult Satizix - 9f67451b-7ebc-
 --------------
 ========== Desynced Log End ==========
 ```
+</details>
+
+The trace has 3 sections:
+* The history of traced events from prior ticks (when the game was still synced, as far as we can tell)
+* The shared (identical) history of traced events for this tick
+* The divergent events for this client (where the log was) and the host.
+
+Fortunately, we don't have to read the log directly. We can paste it (or the entire Player.log file) into https://thomaswp.github.io/BBDesyncViewer/ for a nice, readable format:
+
