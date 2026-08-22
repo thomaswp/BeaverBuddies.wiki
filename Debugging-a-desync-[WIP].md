@@ -1,3 +1,5 @@
+**Note**: This page is a work in progress and is incomplete in sections.
+
 If you want to make the biggest contribution to BeaverBuddies, the best way is be helping to track down and fix a desync. First make sure you've read [the contributing guide](https://github.com/thomaswp/BeaverBuddies/wiki/Contributing), including the page on how the mod works. That will build your understanding of what a desync is: the host game has a state that's diverged from one of the clients.
 
 **Requirement**: In order to meaningfully debug desyncs, you're going to need 2 running instance of Timberborn (host and client). Generally, this requires two games keys, though some devs have gotten it to work by running one instance inside of a virtual machine. I've just bought a second copy on sale, since I'm happy to support the devs, but you can also do this with a patient friend who wants to improve the mod!
