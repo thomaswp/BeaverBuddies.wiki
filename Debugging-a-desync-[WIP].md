@@ -257,6 +257,10 @@ To speed up the process, since it can take a while to recreate the desync, we mi
     }
 ```
 
+## Step 5. Iterating Until You Find the Cause
+
+<img width="1087" height="624" alt="image" src="https://github.com/user-attachments/assets/05bbd276-aaac-482a-b0fb-a05a1179df79" />
+
 ## Common Desync Scenarios
 
 There are a few scenarios we might look out for:
