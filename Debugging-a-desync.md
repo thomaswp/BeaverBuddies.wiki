@@ -327,4 +327,8 @@ In this case, turning off smooth animation does prevent the desync, so now we ha
 
 At this point, you may have some idea how to fix the issue. If not, you can just add all of what you know to your issue and that's still very helpful.
 
+If you can figure out it, create a pull request like the one [that fixes this bug](https://github.com/thomaswp/BeaverBuddies/pull/200) and include your extra trace detectors (though some may need to be commented out until needed for performance reasons).
+
+In this case, commenting out various lines of the `AnimationFixes.cs` code revealed that transform rotations were getting out of sync. As explained in the linked PR above, the fix was to ensure that rotations were deterministically completed before each tick, the same way positions are deterministically set.
+
 
