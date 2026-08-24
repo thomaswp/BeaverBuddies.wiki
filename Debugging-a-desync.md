@@ -331,4 +331,7 @@ If you can figure out it, create a pull request like the one [that fixes this bu
 
 In this case, commenting out various lines of the `AnimationFixes.cs` code revealed that transform rotations were getting out of sync. As explained in the linked PR above, the fix was to ensure that rotations were deterministically completed before each tick, the same way positions are deterministically set.
 
+Before submitting a PR, double check that you can reproduce the issue from the current `master` branch code (or wherever you branched off of) and that your fix does indeed fix it (and you can go 5+ minutes without hitting the desync - ideally longer). Of course, you may encounter another desync, but if it has an unrelated desync trace, it may be unrelated.
+
+If you've gotten this far, thanks for your help! Looking forward to your PR.
 
